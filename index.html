@@ -867,6 +867,21 @@
   box-shadow:0 0 18px rgba(170,50,255,.14);
 }
 #dashboard .menu-item[data-action="games"]:before{background:#2878D0}
+#dashboard .menu-item[data-action="customer-support"]{
+  border-color:#38BDF8;
+  box-shadow:0 0 18px rgba(56,189,248,.14);
+}
+#dashboard .menu-item[data-action="customer-support"]:before{background:#38BDF8}
+#dashboard .menu-item[data-action="customer-support"] .dashboard-action-btn{border-color:#38BDF8}
+.support-agent-card{transition:transform .15s ease,border-color .15s ease,filter .15s ease;}
+.support-agent-card:active{transform:scale(.985);filter:brightness(1.15);}
+.support-agent-card:focus-visible{outline:2px solid #38BDF8;outline-offset:2px;}
+#dashboard .menu-item[data-action="expired-game-h2h"]{
+  border-color:#F59E0B;
+  box-shadow:0 0 18px rgba(245,158,11,.14);
+}
+#dashboard .menu-item[data-action="expired-game-h2h"]:before{background:#F59E0B}
+#dashboard .menu-item[data-action="expired-game-h2h"] .dashboard-action-btn{border-color:#F59E0B}
 #dashboard .menu-item[data-action="mini-roulette"]{border-color:rgba(124,58,237,.12)}
 #dashboard .menu-item[data-action="mini-roulette"]:before{background:#2878D0}
 #dashboard .menu-item[data-action="deposit"]{
@@ -2064,6 +2079,24 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
               <div class="desc">Play &amp; Win Big</div>
             </div>
             <button class="dashboard-action-btn">PLAY NOW &nbsp; ▶</button>
+          </div>
+
+          <div class="menu-item" data-action="expired-game-h2h">
+            <span class="icon">🏏</span>
+            <div>
+              <div class="title">EXPIRED GAME H2H</div>
+              <div class="desc">Expired match list &amp; claim</div>
+            </div>
+            <button class="dashboard-action-btn">OPEN NOW &nbsp; ▶</button>
+          </div>
+
+          <div class="menu-item" data-action="customer-support">
+            <span class="icon">🎧</span>
+            <div>
+              <div class="title">CUSTOMER SUPPORT</div>
+              <div class="desc">Support team &amp; customer care</div>
+            </div>
+            <button class="dashboard-action-btn">CONTACT NOW &nbsp; ▶</button>
           </div>
 
           <div class="menu-item" data-action="mini-roulette">
@@ -4153,6 +4186,510 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     }
   }
 
+  // ─── CUSTOMER SUPPORT ───────────────────────────────────────────────────
+  async function renderCustomerSupport(){
+    S.currentPanel='customer-support';
+    showPanel(`<div class="dynamic-card" id="supportRoot">
+      <div class="title">🎧 Customer Support <button class="btn-close-panel" onclick="window._closePanel()">✕ Close</button></div>
+      <div id="supportDirectory">
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button type="button" id="customerSupportRefresh" class="btn-sm btn-block btn-primary">↻ REFRESH SUPPORT</button>
+        </div>
+        <div id="customerSupportStatus" class="game-result">⏳ Loading customer care team…</div>
+        <div id="customerSupportList"></div>
+      </div>
+      <div id="supportChat" style="display:none;margin-top:10px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <button type="button" id="supportBack" class="btn-sm">← BACK</button>
+          <img id="supportChatAvatar" src="" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;">
+          <div style="min-width:0;flex:1;">
+            <div id="supportChatName" style="font-weight:800;color:#f8fafc;"></div>
+            <div id="supportChatId" style="font-size:10px;color:#94a3b8;"></div>
+          </div>
+        </div>
+        <div id="supportChatStatus" class="game-result">Select a support contact to start a conversation.</div>
+        <div id="supportMessages" style="height:280px;overflow:auto;padding:10px;border-radius:14px;background:rgba(4,8,22,.72);border:1px solid rgba(148,163,184,.12);"></div>
+        <div id="supportPhotoPreview" style="display:none;align-items:center;gap:10px;margin-top:10px;padding:8px;border:1px solid rgba(103,232,249,.25);border-radius:12px;background:rgba(8,15,35,.8);">
+          <img id="supportPhotoThumb" alt="Selected photo preview" style="width:58px;height:58px;object-fit:cover;border-radius:9px;">
+          <div style="min-width:0;flex:1;"><div id="supportPhotoName" style="font-size:11px;color:#e2e8f0;overflow-wrap:anywhere;"></div><div style="font-size:10px;color:#94a3b8;">Photo ready to send</div></div>
+          <button type="button" id="supportPhotoRemove" class="btn-sm" style="padding:7px 10px;">✕</button>
+        </div>
+        <form id="supportComposer" style="display:flex;gap:7px;margin-top:10px;align-items:center;">
+          <input id="supportPhotoInput" type="file" accept="image/*" hidden>
+          <button id="supportPhotoPick" type="button" class="btn-sm" title="Attach photo" aria-label="Attach photo" style="min-width:45px;padding:10px 12px;font-size:19px;">📷</button>
+          <input id="supportMessageInput" type="text" maxlength="1000" autocomplete="off"
+            placeholder="Type your message…" style="min-width:0;flex:1;border-radius:14px;padding:12px;background:#0b1227;color:#fff;border:1px solid #334155;">
+          <button id="supportSend" type="submit" class="btn-sm btn-primary" style="min-width:76px;">SEND</button>
+        </form>
+        <div style="font-size:10px;color:#718096;margin-top:7px;">📷 Attach an image or send a text message using your logged-in account session.</div>
+      </div>
+    </div>`);
+
+    const statusEl=document.getElementById('customerSupportStatus');
+    const listEl=document.getElementById('customerSupportList');
+    const refreshBtn=document.getElementById('customerSupportRefresh');
+    const directoryEl=document.getElementById('supportDirectory');
+    const chatEl=document.getElementById('supportChat');
+    const chatStatus=document.getElementById('supportChatStatus');
+    const messagesEl=document.getElementById('supportMessages');
+    const composer=document.getElementById('supportComposer');
+    const messageInput=document.getElementById('supportMessageInput');
+    const sendBtn=document.getElementById('supportSend');
+    const photoInput=document.getElementById('supportPhotoInput');
+    const photoPick=document.getElementById('supportPhotoPick');
+    const photoPreview=document.getElementById('supportPhotoPreview');
+    const photoThumb=document.getElementById('supportPhotoThumb');
+    const photoName=document.getElementById('supportPhotoName');
+    let selectedPhoto=null, photoObjectUrl=null;
+    const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const avatarFallback='https://cdn.cloudstaticfile.com/avatar/avatar0.png';
+    const savedContacts=[{"imUserId":"BH458991","userId":458991,"userName":"Ananya -Tamil Customer Care","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar0.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"hi_IN,en_US","status":1},{"imUserId":"BH4","userId":4,"userName":"Sophi-Tamil Customer Care","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar3.png","imCustomer":"3","imPermanent":"0","imUserStatus":"1","language":"","status":1},{"imUserId":"BH916527","userId":916527,"userName":"TEAM CHAT SUPPORT FOR TAMIL","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar6.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1},{"imUserId":"BH922545","userId":922545,"userName":"Aaditi Support Chat For Hindi","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar8.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1},{"imUserId":"BH922546","userId":922546,"userName":"Official Hindi Customer Care","userAvatar":"https://download.bhaulotterys.com/manager/f647580fd3db484d913efc6775ec4bc4.jpg","imCustomer":"2","imPermanent":"1","imUserStatus":"1","language":"hi_IN","status":1},{"imUserId":"BH922548","userId":922548,"userName":"Kiara - Hindi Customer Care","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar6.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1},{"imUserId":"BH458993","userId":458993,"userName":"𝔑𝔦𝔱𝔥𝔦𝔨𝔞 𝔟𝔥𝔞𝔲 𝔞𝔡𝔪𝔦𝔫","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar6.png","imCustomer":"3","imPermanent":"0","imUserStatus":"1","language":"","status":1},{"imUserId":"BH916346","userId":916346,"userName":"Customer Care Official","userAvatar":"https://download.bhaulotterys.com/manager/b3b8c4cb0dd643b690dd254cb528ad00.jpg","imCustomer":"2","imPermanent":"1","imUserStatus":"1","language":"ml_IN,ta_IN","status":1},{"imUserId":"BH977626","userId":977626,"userName":"Himanshu - Hindi Customer Care","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar5.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1},{"imUserId":"BH956133","userId":956133,"userName":"Yashmi - Telugu Customer Service","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar2.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1},{"imUserId":"BH979705","userId":979705,"userName":"Deepika - Tamil Customer","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar2.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1},{"imUserId":"BH981574","userId":981574,"userName":"Official Customer care - 1","userAvatar":"https://download.bhaulotterys.com/manager/3565543ec07b4f77b6151b85fc845a60.jpg","imCustomer":"2","imPermanent":"1","imUserStatus":"1","language":"","status":1},{"imUserId":"BH916341","userId":916341,"userName":"Group manager","userAvatar":"https://download.bhaulotterys.com/manager/1a246c72bad1428ea9af7248d84e6bd6.jpg","imCustomer":"3","imPermanent":"0","imUserStatus":"1","language":"","status":1},{"imUserId":"BH1059473","userId":1059473,"userName":"IM manual recharge","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar0.png","imCustomer":"1","imPermanent":"0","imUserStatus":"1","language":"","status":1},{"imUserId":"BH1100628","userId":1100628,"userName":"Mehak - Hindi customer care","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar0.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1},{"imUserId":"BH1160944","userId":1160944,"userName":"Bhavana - Kannada And Hindi Customer care","userAvatar":"https://cdn.cloudstaticfile.com/avatar/avatar1.png","imCustomer":"3","imPermanent":"0","imUserStatus":"0","language":"","status":1}];
+
+    let selectedAgent=null;
+    let imSession=null;
+    const apiBase='https://ltapi.game712.com';
+    function apiHeaders(token=S.token){
+      return {'Accept':'application/json, text/plain, */*','Content-Type':'application/json','Token':token||'','Visitor':S.visitor||'','PackageId':'2'};
+    }
+    async function postIm(path,body,token=S.token){
+      const response=await fetch(apiBase+path,{method:'POST',headers:apiHeaders(token),body:JSON.stringify({...body,packageId:2,reqDate:Date.now()}),credentials:'omit'});
+      const raw=await response.text();
+      let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}
+      if(!response.ok) throw new Error(`${path} returned HTTP ${response.status}${data?.msg?': '+data.msg:''}`);
+      if(data?.success===false || (data?.code!==undefined && Number(data.code)!==0)) throw new Error(data?.msg||'Chat API rejected the request.');
+      return data;
+    }
+    function clearSupportPhoto(){
+      selectedPhoto=null;photoInput.value='';photoPreview.style.display='none';photoThumb.removeAttribute('src');
+      if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=null;}
+    }
+    photoPick.addEventListener('click',()=>photoInput.click());
+    photoInput.addEventListener('change',()=>{
+      const file=photoInput.files&&photoInput.files[0];
+      if(!file)return;
+      if(!file.type.startsWith('image/')){chatStatus.textContent='Please choose an image file.';clearSupportPhoto();return;}
+      if(file.size>8*1024*1024){chatStatus.textContent='Photo must be 8 MB or smaller.';clearSupportPhoto();return;}
+      selectedPhoto=file;
+      if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);
+      photoObjectUrl=URL.createObjectURL(file);photoThumb.src=photoObjectUrl;photoName.textContent=file.name;
+      photoPreview.style.display='flex';chatStatus.textContent='Photo attached. Press SEND to upload it.';
+    });
+    document.getElementById('supportPhotoRemove').addEventListener('click',clearSupportPhoto);
+    async function loadAliOssSdk(){
+      if(window.OSS)return window.OSS;
+      await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://gosspublic.alicdn.com/aliyun-oss-sdk-6.20.0.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('Could not load the image upload library.'));document.head.appendChild(script);});
+      if(!window.OSS)throw new Error('Image upload library is unavailable.');return window.OSS;
+    }
+    async function uploadSupportPhoto(file){
+      const credentials=await postIm('/im/zglm/file/credentials',{});
+      const c=credentials?.data||{};
+      if(!c.accessKeyId||!c.accessKeySecret||!c.securityToken||!c.regionId||!c.ossBucketName)throw new Error('Image upload credentials are incomplete.');
+      const OSS=await loadAliOssSdk();
+      const client=new OSS({region:String(c.regionId).replace(/^oss-/,'').replace(/^/,'oss-'),bucket:c.ossBucketName,accessKeyId:c.accessKeyId,accessKeySecret:c.accessKeySecret,stsToken:c.securityToken,secure:true});
+      const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const objectKey='im/'+Date.now()+'_support_photo.'+ext;
+      const uploaded=await client.put(objectKey,file,{'headers':{'Content-Type':file.type||'image/jpeg'}});
+      return uploaded.url||('https://'+c.ossBucketName+'.'+String(c.regionId)+'.aliyuncs.com/'+objectKey);
+    }
+    function renderAgents(agents,sourceNote=''){
+      const active=agents.filter(agent=>Number(agent?.status)===1);
+      active.sort((a,b)=>Number(b?.imPermanent||0)-Number(a?.imPermanent||0));
+      statusEl.textContent=active.length
+        ? `${active.length} support contact(s) found.${sourceNote} Tap a contact to open chat.`
+        : 'No active customer support agents were returned.';
+      listEl.innerHTML=active.map((agent,index)=>{
+        const name=agent.userName||'Customer Support';
+        const avatar=agent.userAvatar||avatarFallback;
+        const permanent=Number(agent.imPermanent)===1;
+        const type=agent.imCustomer==='2'?'Official Support':agent.imCustomer==='1'?'Service Account':'Customer Care';
+        const online=String(agent.imUserStatus)==='1';
+        return `<button type="button" class="game-result support-agent-card" data-support-index="${index}"
+          style="width:100%;display:flex;align-items:center;text-align:left;gap:11px;margin-top:9px;padding:12px;cursor:pointer;border:1px solid rgba(148,163,184,.12);">
+          <img src="${esc(avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer"
+            style="width:46px;height:46px;border-radius:50%;object-fit:cover;background:#172033;flex:0 0 46px;"
+            onerror="this.onerror=null;this.src='${avatarFallback}'">
+          <span style="min-width:0;flex:1;display:block;">
+            <span style="display:block;font-weight:800;color:#f1f5f9;overflow-wrap:anywhere;">${esc(name)}</span>
+            <span style="display:block;font-size:11px;color:#a5b4c8;margin-top:4px;">${esc(type)}${permanent?' · Official':''}</span>
+            <span style="display:block;font-size:10px;color:#94a3b8;margin-top:3px;">${esc(agent.language||'Language not specified')}</span>
+            <span style="display:block;font-size:10px;margin-top:4px;color:${online?'#34d399':'#fbbf24'};">● ${online?'Online':'Offline'} (saved status)</span>
+            <span style="display:block;font-size:9px;color:#64748b;margin-top:3px;">Support ID: ${esc(agent.imUserId||agent.userId||'N/A')}</span>
+          </span>
+          <span aria-hidden="true" style="color:#67e8f9;font-size:20px;">›</span>
+        </button>`;
+      }).join('');
+      listEl.querySelectorAll('[data-support-index]').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const index=Number(button.dataset.supportIndex);
+          const visible=active[index];
+          if(visible) openSupportChat(visible);
+        });
+      });
+    }
+    async function loadSupport(){
+      refreshBtn.disabled=true;refreshBtn.textContent='⏳ LOADING…';
+      statusEl.textContent='⏳ Loading customer care team…';listEl.innerHTML='';
+      try{
+        if(!S.token) throw new Error('Please log in again. Your session token is missing.');
+        const response=await fetch(apiBase+'/im/zglm/customers',{method:'GET',headers:apiHeaders(),credentials:'omit'});
+        const result=await response.json();
+        if(!response.ok) throw new Error('Customer directory returned HTTP '+response.status+'.');
+        if(result?.success===false || (result?.code!==undefined && Number(result.code)!==0)) throw new Error(result?.msg||'Customer directory request failed.');
+        renderAgents(Array.isArray(result?.data)?result.data:[]);
+      }catch(error){
+        renderAgents(savedContacts,' · Saved directory shown; live directory unavailable.');
+      }finally{refreshBtn.disabled=false;refreshBtn.textContent='↻ REFRESH SUPPORT';}
+    }
+    async function openSupportChat(agent){
+      selectedAgent=agent;
+      directoryEl.style.display='none';chatEl.style.display='block';
+      document.getElementById('supportChatName').textContent=agent.userName||'Customer Support';
+      document.getElementById('supportChatId').textContent='Support ID: '+(agent.imUserId||'');
+      document.getElementById('supportChatAvatar').src=agent.userAvatar||avatarFallback;
+      messagesEl.innerHTML='';
+      chatStatus.textContent='Connecting to support chat…';
+      messageInput.disabled=true;sendBtn.disabled=true;
+      try{
+        if(!S.token) throw new Error('Your account session has expired. Please log in again.');
+        // The provider's observed sendUserMessage API requires the logged-in
+        // account's IM conversation ID, returned by getReqParams.
+        const params=await postIm('/im/zglm/getReqParams',{});
+        const d=params?.data||{};
+        if(!d.userID) throw new Error('The provider did not return the conversation userID.');
+        if(!d.token) throw new Error('The provider did not return the fresh IM session token. Please log in again and retry.');
+        imSession={userID:String(d.userID),token:String(d.token),route:d.route||{}};
+        // Initialize the IM conversation using the fresh token returned by
+        // getReqParams. Do not keep using the possibly stale website JWT for IM calls.
+        await postIm('/im/conversations/sync',{msg_count:20,reuse:false},imSession.token);
+        chatStatus.textContent='Chat connection ready. You can send a text message.';
+        messageInput.disabled=false;sendBtn.disabled=false;messageInput.focus();
+      }catch(error){
+        chatStatus.textContent='Chat could not connect: '+(error?.message||'Unknown error');
+      }
+    }
+    function appendMessage(text,isMine){
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;justify-content:'+(isMine?'flex-end':'flex-start')+';margin:7px 0;';
+      const bubble=document.createElement('div');
+      bubble.textContent=text;
+      bubble.style.cssText='max-width:85%;padding:9px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;background:'+(isMine?'linear-gradient(135deg,#0891b2,#4f46e5)':'#202943')+';color:#fff;font-size:12px;';
+      row.appendChild(bubble);messagesEl.appendChild(row);messagesEl.scrollTop=messagesEl.scrollHeight;
+    }
+    function supportSenderTitle(){
+      const digits=String(S.phone||'').replace(/\D/g,'');
+      return 'Player***'+(digits.slice(-3)||'000');
+    }
+    async function sendSupportText(content){
+      const now=Date.now();
+      const payload={
+        title:supportSenderTitle(),
+        body:content,
+        imUserId:String(selectedAgent.imUserId),
+        imageUrl:'https://cdn.cloudstaticfile.com/avatar/avatar3.png',
+        packageId:2,
+        putAllData:{conversationID:String(imSession.userID),fbSendTime:now}
+      };
+      // postIm adds packageId and reqDate and uses the logged-in account token.
+      // Use the fresh IM token from getReqParams, not the older site JWT.
+      return await postIm('/im/groupOperate/fb/sendUserMessage',payload,imSession.token);
+    }
+    composer.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const content=messageInput.value.trim();
+      if(!selectedAgent||!imSession||sendBtn.disabled)return;
+      if(!content && selectedPhoto){
+        chatStatus.textContent='The text-message API is confirmed. Photo sending needs its own provider request payload; this photo has not been sent.';
+        return;
+      }
+      if(!content)return;
+      sendBtn.disabled=true;sendBtn.textContent='…';photoPick.disabled=true;
+      try{
+        chatStatus.textContent='Sending message…';
+        const result=await sendSupportText(content);
+        appendMessage(content,true);messageInput.value='';
+        chatStatus.textContent=result?.msg||'Message request accepted by the server.';
+      }catch(error){
+        chatStatus.textContent='Message was not sent: '+(error?.message||'The chat server rejected the message.');
+      }finally{sendBtn.disabled=false;sendBtn.textContent='SEND';photoPick.disabled=false;}
+    });
+    document.getElementById('supportBack').addEventListener('click',()=>{
+      chatEl.style.display='none';directoryEl.style.display='block';selectedAgent=null;imSession=null;
+    });
+    refreshBtn.addEventListener('click',loadSupport);
+    await loadSupport();
+  }
+
+  // ─── EXPIRED GAME H2H ────────────────────────────────────────────────────
+  // Parses the actual events-list response shape: data.records[],
+  // event.participants[], and event.extension.statusEnum.
+  async function renderExpiredGameH2H(){
+    S.currentPanel='expired-game-h2h';
+    showPanel(`<div class="dynamic-card">
+      <div class="title">🏏 Expired Game H2H <button class="btn-close-panel" onclick="window._closePanel()">✕ Close</button></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button type="button" id="expiredH2HRefresh" class="btn-sm btn-block btn-primary">↻ REFRESH MATCHES</button>
+        <button type="button" id="expiredH2HClaim" class="btn-sm btn-block btn-warning">🎁 CLAIM POPUP</button>
+      </div>
+      <div id="expiredH2HStatus" class="game-result">⏳ Loading H2H events…</div>
+      <div id="expiredH2HList"></div>
+      <div id="expiredH2HPlayer" style="display:none;margin-top:12px;"></div>
+    </div>`);
+
+    const statusEl=document.getElementById('expiredH2HStatus');
+    const listEl=document.getElementById('expiredH2HList');
+    const playerEl=document.getElementById('expiredH2HPlayer');
+    const refreshBtn=document.getElementById('expiredH2HRefresh');
+    const claimBtn=document.getElementById('expiredH2HClaim');
+
+    const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmtTime=value=>{
+      const n=Number(value);
+      if(!Number.isFinite(n)||n<=0) return 'Time unavailable';
+      const d=new Date(n<1e12?n*1000:n);
+      return Number.isNaN(d.getTime())?'Time unavailable':d.toLocaleString();
+    };
+
+    let h2hHiddenSiblings=[];
+    function restoreH2HMatchView(){
+      h2hHiddenSiblings.forEach(item=>{
+        item.el.style.display=item.display;
+      });
+      h2hHiddenSiblings=[];
+      playerEl.innerHTML='';
+      playerEl.style.display='none';
+      const panelCard=playerEl.closest('.dynamic-card');
+      if(panelCard) panelCard.classList.remove('h2h-game-active');
+    }
+
+    async function openH2HMatch(matchId, matchTitle){
+      if(!S.token || !S.visitor){
+        statusEl.textContent='Please log in again. Your session token or visitor ID is missing.';
+        return;
+      }
+      if(!matchId || matchId==='N/A'){
+        statusEl.textContent='This match does not have a valid match ID.';
+        return;
+      }
+
+      // Switch this panel into focused game mode: hide the match list,
+      // refresh/claim controls and status while the embedded game is open.
+      const panelCard=playerEl.closest('.dynamic-card');
+      if(panelCard){
+        h2hHiddenSiblings=Array.from(panelCard.children)
+          .filter(el=>el!==playerEl)
+          .map(el=>({el,display:el.style.display}));
+        h2hHiddenSiblings.forEach(item=>{item.el.style.display='none';});
+        panelCard.classList.add('h2h-game-active');
+      }
+
+      playerEl.style.display='block';
+      playerEl.style.margin='0';
+      playerEl.innerHTML=`<div class="game-result" style="padding:10px;margin:0 0 8px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>${esc(matchTitle)}</strong>
+          <button type="button" id="closeExpiredH2HPlayer" class="btn-sm btn-warning">✕ Close</button>
+        </div>
+        <div id="expiredH2HLaunchStatus" style="padding:14px 2px;">⏳ Opening match…</div>
+      </div>`;
+      playerEl.querySelector('#closeExpiredH2HPlayer').addEventListener('click',restoreH2HMatchView);
+
+      try{
+        const endpoint='https://playbhau.com/api/sport/events/iframe?gameType=EG_SPORT&matchId='+encodeURIComponent(matchId);
+        const response=await fetch(endpoint,{
+          method:'GET',
+          headers:{
+            'Accept':'application/json, text/plain, */*',
+            'Token':S.token,
+            'Visitor':S.visitor,
+            'PackageId':'2'
+          },
+          credentials:'include'
+        });
+        let result;
+        try{ result=await response.json(); }
+        catch(_){ throw new Error('Match launch API did not return valid JSON.'); }
+        if(!response.ok) throw new Error('Match launch failed (HTTP '+response.status+').');
+        if(result?.success===false || (result?.code!==undefined && Number(result.code)!==0)){
+          throw new Error(result?.msg||result?.message||'The match launch API returned an error.');
+        }
+        const launchHtml=result?.data?.launchHtml;
+        if(typeof launchHtml!=='string' || !launchHtml.trim()){
+          throw new Error('The API response did not contain data.launchHtml.');
+        }
+
+        const frame=document.createElement('iframe');
+        frame.title=matchTitle+' game';
+        frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
+        frame.referrerPolicy='strict-origin-when-cross-origin';
+        frame.style.cssText='display:block;width:100%;height:calc(100vh - 145px);min-height:520px;border:0;border-radius:12px;background:#000;';
+        frame.srcdoc=launchHtml;
+
+        const launchStatus=playerEl.querySelector('#expiredH2HLaunchStatus');
+        if(launchStatus) launchStatus.replaceWith(frame);
+      }catch(error){
+        const launchStatus=playerEl.querySelector('#expiredH2HLaunchStatus');
+        if(launchStatus){
+          launchStatus.textContent=error instanceof TypeError
+            ? 'Network/CORS blocked the match launch request. This endpoint must allow the current website origin.'
+            : '⚠️ '+(error?.message||'Unable to open this match.');
+        }
+      }
+    }
+
+    async function loadEvents(){
+      refreshBtn.disabled=true;
+      refreshBtn.textContent='⏳ LOADING…';
+      statusEl.textContent='⏳ Loading H2H events…';
+      listEl.innerHTML='';
+      try{
+        if(!S.token || !S.visitor) throw new Error('Please log in again. Your session token or visitor ID is missing.');
+        const url='https://playbhau.com/api/sport/events/list?gameType=EG_SPORT&current=1&size=20&channelId=bhau';
+        const response=await fetch(url,{
+          method:'GET',
+          headers:{
+            'Accept':'application/json',
+            'Token':S.token,
+            'Visitor':S.visitor,
+            'PackageId':'2'
+          },
+          credentials:'include'
+        });
+        let data;
+        try{ data=await response.json(); }
+        catch(_){ throw new Error('Events API did not return valid JSON.'); }
+        if(!response.ok) throw new Error('Events request failed (HTTP '+response.status+').');
+        if(data?.success===false || (data?.code!==undefined && Number(data.code)!==0)){
+          throw new Error(data?.msg||data?.message||'Events API returned an error.');
+        }
+
+        const rows=Array.isArray(data?.data?.records)?data.data.records:
+          Array.isArray(data?.data?.list)?data.data.list:
+          Array.isArray(data?.data?.rows)?data.data.rows:
+          Array.isArray(data?.data)?data.data:[];
+
+        if(!rows.length){
+          statusEl.textContent='API connected, but no H2H event records were returned.';
+          return;
+        }
+
+        const normalized=rows.map(event=>{
+          const ext=event?.extension||{};
+          const participants=Array.isArray(event?.participants)?event.participants:[];
+          const home=participants.find(x=>String(x?.role||'').toUpperCase()==='HOME')||participants[0]||{};
+          const away=participants.find(x=>String(x?.role||'').toUpperCase()==='AWAY')||participants[1]||{};
+          const state=String(event?.status||ext?.statusEnum||'UNKNOWN').toUpperCase();
+          return {
+            title:event?.title||ext?.title||`${home?.name||ext?.teamaName||'Team A'} vs ${away?.name||ext?.teambName||'Team B'}`,
+            competition:event?.competitionName||ext?.competitionName||ext?.competitionTitle||'H2H',
+            state,
+            start:event?.startTime||ext?.dateStart||ext?.startTime,
+            eventId:event?.eventId||ext?.esMatchId||'N/A',
+            homeName:home?.name||ext?.teamaName||'',
+            awayName:away?.name||ext?.teambName||'',
+            homeLogo:home?.logo||ext?.teamaLogoUrl||'',
+            awayLogo:away?.logo||ext?.teambLogoUrl||''
+          };
+        });
+
+        const expired=normalized.filter(x=>['EXPIRED','FINISHED','COMPLETED','ENDED','CLOSED'].includes(x.state));
+        const upcoming=normalized.filter(x=>['UPCOMING','NOT_STARTED','SCHEDULED'].includes(x.state));
+        statusEl.textContent=expired.length
+          ? `Found ${expired.length} expired/finished match(es) from ${normalized.length} events.`
+          : `API connected: ${normalized.length} events received, but none are marked expired. ${upcoming.length ? 'The supplied API response currently contains UPCOMING matches.' : 'The API returned other event statuses.'}`;
+
+        // Show returned matches so the panel is visibly functional. Expired
+        // matches are placed first; remaining events retain their API status.
+        const ordered=[...expired,...normalized.filter(x=>!['EXPIRED','FINISHED','COMPLETED','ENDED','CLOSED'].includes(x.state))];
+        listEl.innerHTML=ordered.map(event=>{
+          const expiredState=['EXPIRED','FINISHED','COMPLETED','ENDED','CLOSED'].includes(event.state);
+          const logo=(src,name)=>src
+            ? `<img src="${esc(src)}" alt="${esc(name)}" style="width:30px;height:30px;object-fit:contain;border-radius:50%;" onerror="this.style.display='none'">`
+            : '';
+          return `<button type="button" class="game-result expired-h2h-match" data-match-id="${esc(event.eventId)}" data-match-title="${esc(event.title)}" style="display:block;width:100%;text-align:left;cursor:pointer;margin-top:9px;padding:12px;border:0;">
+            <div style="display:flex;align-items:center;gap:9px;">
+              ${logo(event.homeLogo,event.homeName)}
+              <div style="font-weight:800;color:#f1f5f9;flex:1;">${esc(event.title)}</div>
+              ${logo(event.awayLogo,event.awayName)}
+            </div>
+            <div style="color:#a5b4c8;margin-top:6px;">${esc(event.competition)}</div>
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:${expiredState?'#FBBF24':'#93C5FD'};">
+              <span>${esc(event.state)}</span>
+              <span>${esc(fmtTime(event.start))}</span>
+            </div>
+            <div style="font-size:10px;color:#718096;margin-top:5px;">Event ID: ${esc(event.eventId)} · TAP TO OPEN</div>
+          </button>`;
+        }).join('');
+        listEl.querySelectorAll('.expired-h2h-match').forEach(card=>{
+          card.addEventListener('click',()=>{
+            openH2HMatch(card.getAttribute('data-match-id'),card.getAttribute('data-match-title')||'H2H Match');
+          });
+        });
+      }catch(error){
+        const message=error?.message||'Unable to load H2H events.';
+        const corsLike=error instanceof TypeError;
+        statusEl.textContent=corsLike
+          ? 'Network/CORS blocked this request. The supplied API response allows playbhau.com as its origin; a page hosted on another domain (such as GitHub Pages) may be blocked by the browser. Run this page on the allowed origin or use a server-side proxy you control.'
+          : '⚠️ '+message;
+      }finally{
+        refreshBtn.disabled=false;
+        refreshBtn.textContent='↻ REFRESH MATCHES';
+      }
+    }
+
+    async function claimPopup(){
+      if(claimBtn.disabled) return;
+      if(!S.token || !S.visitor){
+        statusEl.textContent='Please log in again. Your session token or visitor ID is missing.';
+        return;
+      }
+      claimBtn.disabled=true;
+      claimBtn.textContent='⏳ CLAIMING…';
+      statusEl.textContent='Sending popup claim request…';
+      try{
+        const response=await fetch('https://playbhau.com/api/app/api/grand-lottery/me/popups/claim',{
+          method:'POST',
+          headers:{
+            'Accept':'application/json',
+            'Content-Type':'application/json',
+            'Token':S.token,
+            'Visitor':S.visitor,
+            'PackageId':'2'
+          },
+          credentials:'include',
+          body:JSON.stringify({
+            channel:'h5',
+            channelId:'bhau',
+            clientId:S.visitor,
+            lang:'en_US',
+            packageId:2,
+            packageInfo:'com.resulta.checka',
+            reqDate:Date.now(),
+            ua:navigator.userAgent||'Mozilla/5.0',
+            versionCode:'999',
+            visitor:S.visitor
+          })
+        });
+        const result=await response.json();
+        if(!response.ok) throw new Error('Claim request failed (HTTP '+response.status+').');
+        const ok=result?.success===true || Number(result?.code)===0;
+        statusEl.textContent=(ok?'✓ Claim response: ':'⚠️ Claim response: ')+
+          String(result?.msg||result?.message||result?.code||'Response received');
+        if(ok) showToast('Popup claim request completed.','success');
+      }catch(error){
+        statusEl.textContent=error instanceof TypeError
+          ? 'Network/CORS blocked the claim request. The browser cannot call this endpoint from the current hosting origin.'
+          : '⚠️ '+(error?.message||'Unable to claim popup.');
+      }finally{
+        claimBtn.disabled=false;
+        claimBtn.textContent='🎁 CLAIM POPUP';
+      }
+    }
+
+    refreshBtn.addEventListener('click',loadEvents);
+    claimBtn.addEventListener('click',claimPopup);
+    await loadEvents();
+  }
+
   function renderGames(){
     S.currentPanel='games';
     showPanel(`<div class="dynamic-card"><div class="title">🎮 Launch Games <button class="btn-close-panel" onclick="window._closePanel()">✕ Close</button></div>
@@ -5090,6 +5627,8 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
         case 'deposit': renderDeposit(); break;
         case 'crypto-deposit': renderCryptoDeposit(); break;
         case 'games': renderGames(); break;
+        case 'expired-game-h2h': renderExpiredGameH2H(); break;
+        case 'customer-support': renderCustomerSupport(); break;
         case 'mini-roulette': openMiniRouletteGame(); break;
         case 'addcard': renderAddCard(); break;
         case 'autoclaim': autoClaim(); break;
