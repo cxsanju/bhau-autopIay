@@ -3463,9 +3463,9 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       }
     }catch(_){}
 
-    // Keep the quick amount buttons limited to ₹200 and ₹300 only.
-    // The Enter Amount field remains available for a manual amount.
-    // Referral status is used only to choose the default amount.
+    // Keep the existing ₹200/₹300 quick amounts and add the three
+    // requested fixed options. The new amounts use balanceId 0, as shown
+    // in the supplied payment request examples.
     let referralAvailable=false;
     try{
       const referrals = Array.isArray(S.referralHistoryCache)
@@ -3478,6 +3478,11 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       const amt=parseFloat(item.balance);
       return amt===200 || amt===300;
     });
+    for(const amt of [550,600,700]){
+      if(!S.depositAmounts.some(item=>parseFloat(item.balance)===amt)){
+        S.depositAmounts.push({id:0,balance:String(amt)});
+      }
+    }
 
     // Referral-aware default: ₹200 with referral, otherwise ₹300.
     const preferredAmount = referralAvailable ? 200 : 300;
@@ -3572,14 +3577,18 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       }
       if(action) action.style.display='';
 
-      // Keep the quick amount buttons limited to ₹200 and ₹300 after returning too.
-      // The manual Enter Amount field can still be used for other valid amounts.
+      // Restore the existing ₹200/₹300 options plus ₹550/₹600/₹700.
       const grid=document.getElementById('amountGrid');
-      if(grid && Array.isArray(S.depositAllAmounts) && S.depositAllAmounts.length){
-        const quickAmounts=S.depositAllAmounts.filter(item=>{
+      if(grid){
+        const quickAmounts=(S.depositAllAmounts||[]).filter(item=>{
           const amt=parseFloat(item.balance);
           return amt===200 || amt===300;
         });
+        for(const amt of [550,600,700]){
+          if(!quickAmounts.some(item=>parseFloat(item.balance)===amt)){
+            quickAmounts.push({id:0,balance:String(amt)});
+          }
+        }
         grid.innerHTML='';
         quickAmounts.forEach(item=>{
           const amt=parseFloat(item.balance);
@@ -3715,8 +3724,29 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
         }
       }
 
-      if(!balanceId){
-        showToast('This amount is not currently supported by the payment server.','error');
+      // The supplied payment examples use balanceId 0 for ₹550/₹600/₹700.
+      if(!balanceId && [550,600,700].includes(Number(S.selectedAmount))){
+        balanceId='0';
+      }
+      // Custom amounts are submitted with balanceId 0, matching the
+      // payment request format shown for manually entered recharge values.
+      // The payment provider may still enforce its own amount limits.
+      if(balanceId===null) balanceId='0';
+
+      const amountInput=document.getElementById('depositAmountInput');
+      const rawAmount=amountInput ? amountInput.value.trim() : String(S.selectedAmount||'');
+      const enteredAmount=Number(rawAmount);
+      if(!rawAmount || !Number.isFinite(enteredAmount) || enteredAmount<=0){
+        showToast('Enter a valid deposit amount.','warning');
+        amountInput?.focus();
+        return;
+      }
+      S.selectedAmount=enteredAmount;
+      const minAmount=Number(S.selectedPayment.minAmount||0);
+      const maxAmount=Number(S.selectedPayment.maxAmount||0);
+      if((minAmount>0 && enteredAmount<minAmount) || (maxAmount>0 && enteredAmount>maxAmount)){
+        showToast(`Enter an amount between ₹${minAmount} and ₹${maxAmount}.`,'warning');
+        amountInput?.focus();
         return;
       }
 
@@ -3731,10 +3761,10 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
             channel:'h5',channelId:'Samsung',lang:'en_US',visitor:S.visitor,
             reqDate:Date.now(),ua:'Mozilla/5.0',packageId:2,
             packageInfo:'com.resulta.checka',versionCode:'999',
-            balanceId:String(balanceId),
+            balanceId:balanceId==='0'?0:String(balanceId),
             payTag:S.selectedPayment.tag||'PAYMENT_CENTER_PAY',
             payTypeId:String(S.selectedPayment.id),
-            rechargeBalance:0,payCategory:1
+            rechargeBalance:String(S.selectedAmount),payCategory:1
           })
         });
         const d=await r.json();
@@ -3770,7 +3800,9 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       el.addEventListener('click',async function(){
         document.querySelectorAll('.payment-method').forEach(x=>x.classList.remove('selected'));
         this.classList.add('selected');
-        S.selectedPayment={id:parseInt(this.dataset.id),tag:this.dataset.tag};
+        const methodData=(Array.isArray(S.paymentMethods)?S.paymentMethods:[]).find(m=>String(m.id)===String(this.dataset.id));
+        S.selectedPayment={id:parseInt(this.dataset.id),tag:this.dataset.tag,
+          minAmount:methodData?.minAmount,maxAmount:methodData?.maxAmount};
 
         // Open the payment/QR page only after the user chooses this channel.
         await openSelectedDeposit();
