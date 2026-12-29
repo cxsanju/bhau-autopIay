@@ -3277,17 +3277,16 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     }catch(e){ showToast('Network error: '+e.message,'error'); return false; }
   }
 
-  // Dashboard cards use the same live wallet balance as the header.
-  // Wagering = cash balance minus the API's withdrawable amount.
-  function renderDashboardBalanceCards(totalBalance, withdrawable){
+  // Dashboard cards: use the exact values returned by /withdraw/info.
+  // The optional third argument preserves compatibility with other balance refresh paths.
+  function renderDashboardBalanceCards(totalBalance, withdrawable, wageringRequirement){
     const cash=Number(totalBalance);
     const canWithdraw=Number(withdrawable);
+    const required=Number(wageringRequirement);
     if(!Number.isFinite(cash)) return;
     const safeCash=Math.max(0,cash);
-    const safeWithdraw=Number.isFinite(canWithdraw)
-      ? Math.max(0,Math.min(canWithdraw,safeCash))
-      : 0;
-    const wagering=Math.max(0,safeCash-safeWithdraw);
+    const safeWithdraw=Number.isFinite(canWithdraw) ? Math.max(0,canWithdraw) : 0;
+    const wagering=Number.isFinite(required) ? Math.max(0,required) : Math.max(0,safeCash-safeWithdraw);
     S.withdrawableBalance=safeWithdraw;
     S.wageringRequirement=wagering;
     const format=n=>n.toFixed(2);
@@ -3305,7 +3304,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     dashboardInfoRequestInFlight=true;
     try{
       const payload={channel:'h5',channelId:'bhau',lang:'en_US',visitor:S.visitor,packageId:2,packageInfo:'com.resulta.checka',reqDate:Date.now(),ua:navigator.userAgent||'Mozilla/5.0',versionCode:'999'};
-      const response=await fetch('https://playbhau.com/api/app/user/info',{
+      const response=await fetch('https://playbhau.com/api/app/user/withdraw/info',{
         method:'POST',
         headers:{'Accept':'application/json, text/plain, */*','Content-Type':'application/json','Token':S.token,'Visitor':S.visitor,'Origin':'https://playbhau.com','Referer':'https://playbhau.com/'},
         body:JSON.stringify(payload),
@@ -3315,17 +3314,14 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       const result=await response.json();
       if(result?.code!==0 || !result?.data) return null;
       const data=result.data;
-      // Map the exact fields shown in /api/app/user/info:
-      // Cash = totalBalance (fallback userBalance)
-      // Wagering = Cash - withdraw
-      // Withdrawable = withdraw
-      const cashRaw=data.totalBalance ?? data.userBalance;
-      const withdrawRaw=data.withdraw;
-      const cash=Number(cashRaw);
-      const withdrawable=Number(withdrawRaw);
-      if(Number.isFinite(cash) && Number.isFinite(withdrawable)){
-        renderDashboardBalanceCards(cash,withdrawable);
-        // Keep the header wallet amount in sync with the same API response.
+      // Exact fields from POST /api/app/user/withdraw/info response:
+      // cashBalance, wageringRequirement, withdrawableBalance.
+      const cash=Number(data.cashBalance);
+      const wagering=Number(data.wageringRequirement);
+      const withdrawable=Number(data.withdrawableBalance);
+      if(Number.isFinite(cash) && Number.isFinite(wagering) && Number.isFinite(withdrawable)){
+        renderDashboardBalanceCards(cash,withdrawable,wagering);
+        // Keep the header wallet amount synchronized with the cash balance.
         applyLiveBalance(cash);
       }
       return data;
