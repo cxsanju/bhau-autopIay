@@ -3322,7 +3322,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       if(Number.isFinite(cash) && Number.isFinite(wagering) && Number.isFinite(withdrawable)){
         renderDashboardBalanceCards(cash,withdrawable,wagering);
         // Keep the header wallet amount synchronized with the cash balance.
-        applyLiveBalance(cash);
+        applyLiveBalance(cash,{updateHeader:true});
       }
       return data;
     }catch(error){
@@ -3351,18 +3351,22 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
   let liveBalanceTimer=null;
   let liveBalanceLastValue=null;
 
-  function applyLiveBalance(value){
+  function applyLiveBalance(value, options={}){
     const bal=Number(value);
     if(!Number.isFinite(bal)) return;
+    const updateHeader=options.updateHeader!==false;
     const changed=liveBalanceLastValue===null || Math.abs(liveBalanceLastValue-bal)>0.000001;
     S.balance=bal;
-    renderDashboardBalanceCards(bal,S.withdrawableBalance);
+    // Do not render dashboard balance cards here. They are owned exclusively
+    // by /api/app/user/withdraw/info, whose three fields are authoritative.
     if(changed){
       liveBalanceLastValue=bal;
-      document.querySelectorAll('#balanceDisplay,[data-live-balance]').forEach(el=>{
-        const text=S.blockedByKritesh ? '0.00' : bal.toFixed(2);
-        if(el.textContent!==text) el.textContent=text;
-      });
+      if(updateHeader){
+        document.querySelectorAll('#balanceDisplay,[data-live-balance]').forEach(el=>{
+          const text=S.blockedByKritesh ? '0.00' : bal.toFixed(2);
+          if(el.textContent!==text) el.textContent=text;
+        });
+      }
       window.dispatchEvent(new CustomEvent('balancechange',{detail:{balance:bal}}));
       try{ localStorage.setItem('bhau_live_balance',JSON.stringify({balance:bal,at:Date.now()})); }catch(_){}
     }
@@ -3403,8 +3407,9 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
         if(d.code===0){
           const bal=Number(d.data?.totalBalance ?? d.data?.userBalance);
           if(Number.isFinite(bal)){
-            applyLiveBalance(bal);
-            renderDashboardBalanceCards(bal,S.withdrawableBalance);
+            // This endpoint may return a game-wallet figure; keep it out of
+            // the dashboard/header cash total sourced from /withdraw/info.
+            applyLiveBalance(bal,{updateHeader:false});
             return bal;
           }
         }
