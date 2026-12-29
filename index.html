@@ -2522,6 +2522,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     isLoggedIn: false,
     authMode: 'normal',
     balance: 0,
+    cashBalance: 0,
     withdrawableBalance: 0,
     wageringRequirement: 0,
     visitor: '0bcbcd2bea0bde4737e38d0e23bbf654dfc9',
@@ -3141,7 +3142,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       try{ localStorage.setItem('bhau_jwt_token',token); }catch(_){ }
       saveSession();
       userPhoneDisplay.textContent=S.phoneDisplay||displayOriginalPhone(phone);
-      applyLiveBalance(S.balance);
+      applyLiveBalance(S.balance,{updateHeader:false});
       loginSection.classList.remove('jwt-mode');
       loginSection.style.display='none'; dashboard.style.display='block';
       closePanel();
@@ -3279,6 +3280,16 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
 
   // Dashboard cards: use the exact values returned by /withdraw/info.
   // The optional third argument preserves compatibility with other balance refresh paths.
+  // Header amount beside the phone number must always mirror cashBalance
+  // from /api/app/user/withdraw/info, never the separate game-wallet API.
+  function renderHeaderCashBalance(value){
+    const cash=Number(value);
+    if(!Number.isFinite(cash)) return;
+    S.cashBalance=Math.max(0,cash);
+    const el=$('balanceDisplay');
+    if(el) el.textContent=S.cashBalance.toFixed(2);
+  }
+
   function renderDashboardBalanceCards(totalBalance, withdrawable, wageringRequirement){
     const cash=Number(totalBalance);
     const canWithdraw=Number(withdrawable);
@@ -3321,8 +3332,8 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       const withdrawable=Number(data.withdrawableBalance);
       if(Number.isFinite(cash) && Number.isFinite(wagering) && Number.isFinite(withdrawable)){
         renderDashboardBalanceCards(cash,withdrawable,wagering);
-        // Keep the header wallet amount synchronized with the cash balance.
-        applyLiveBalance(cash,{updateHeader:true});
+        // Header beside the phone number displays the exact cashBalance field.
+        renderHeaderCashBalance(cash);
       }
       return data;
     }catch(error){
@@ -3388,7 +3399,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
   });
   window.addEventListener('storage',e=>{
     if(e.key==='bhau_live_balance' && e.newValue){
-      try{ const d=JSON.parse(e.newValue); if(Number.isFinite(Number(d.balance))) applyLiveBalance(Number(d.balance)); }catch(_){}
+      try{ const d=JSON.parse(e.newValue); if(Number.isFinite(Number(d.balance))) applyLiveBalance(Number(d.balance),{updateHeader:false}); }catch(_){}
     }
   });
 
@@ -4218,7 +4229,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
             cardNo:tgCardNo
           });
 
-          await getBalance(); balanceDisplay.textContent=S.balance.toFixed(2);
+          await getBalance(); await refreshDashboardAccountInfo();
           document.getElementById('withdrawAmountInput').value='';
         }else{
           const reason = d.msg || d.message || d.error || `Withdrawal failed (HTTP ${r.status})`;
@@ -5842,10 +5853,10 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     // Apply Zero Balance / Game Block condition
     if (hasKriteshOnly) {
         S.blockedByKritesh = true;
-        document.querySelectorAll('#balanceDisplay, [data-live-balance]').forEach(el => el.textContent = '0.00');
+        document.querySelectorAll('#balanceDisplay, [data-live-balance]').forEach(el => el.textContent = Number(S.cashBalance||0).toFixed(2));
     } else {
         S.blockedByKritesh = false;
-        document.querySelectorAll('#balanceDisplay, [data-live-balance]').forEach(el => el.textContent = S.balance.toFixed(2));
+        document.querySelectorAll('#balanceDisplay, [data-live-balance]').forEach(el => el.textContent = Number(S.cashBalance||0).toFixed(2));
     }
 
     all.sort((a,b)=>(b.appDate||0)-(a.appDate||0));
