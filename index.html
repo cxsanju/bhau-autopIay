@@ -6219,6 +6219,9 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     loginSection.style.display='none'; dashboard.style.display='block';
     userPhoneDisplay.textContent=S.phoneDisplay||displayOriginalPhone(S.phone||'8597630383');
     updateNumberDisplay();
+    // A restored session must start the authoritative withdraw-info sync too.
+    // This is the normal POST used to populate all three dashboard balance cards.
+    startDashboardAccountInfoSync();
     startLiveBalanceSync();
     getBalance().then(()=>{
       // Restore the dashboard only. Do not auto-select or open any option.
