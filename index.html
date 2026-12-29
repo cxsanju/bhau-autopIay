@@ -3277,16 +3277,17 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     }catch(e){ showToast('Network error: '+e.message,'error'); return false; }
   }
 
-  // Dashboard summary: wagering requirement is the portion of the total
-  // account balance that is not currently withdrawable.
+  // Dashboard cards use the same live wallet balance as the header.
+  // Wagering = cash balance minus the API's withdrawable amount.
   function renderDashboardBalanceCards(totalBalance, withdrawable){
     const cash=Number(totalBalance);
     const canWithdraw=Number(withdrawable);
-    if(!Number.isFinite(cash) || !Number.isFinite(canWithdraw)) return;
+    if(!Number.isFinite(cash)) return;
     const safeCash=Math.max(0,cash);
-    const safeWithdraw=Math.max(0,Math.min(canWithdraw,safeCash));
+    const safeWithdraw=Number.isFinite(canWithdraw)
+      ? Math.max(0,Math.min(canWithdraw,safeCash))
+      : 0;
     const wagering=Math.max(0,safeCash-safeWithdraw);
-    S.balance=safeCash;
     S.withdrawableBalance=safeWithdraw;
     S.wageringRequirement=wagering;
     const format=n=>n.toFixed(2);
@@ -3314,10 +3315,17 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       const result=await response.json();
       if(result?.code!==0 || !result?.data) return null;
       const data=result.data;
-      const cash=Number(data.totalBalance ?? data.userBalance);
-      const withdrawable=Number(data.withdraw ?? 0);
+      // Map the exact fields shown in /api/app/user/info:
+      // Cash = totalBalance (fallback userBalance)
+      // Wagering = Cash - withdraw
+      // Withdrawable = withdraw
+      const cashRaw=data.totalBalance ?? data.userBalance;
+      const withdrawRaw=data.withdraw;
+      const cash=Number(cashRaw);
+      const withdrawable=Number(withdrawRaw);
       if(Number.isFinite(cash) && Number.isFinite(withdrawable)){
         renderDashboardBalanceCards(cash,withdrawable);
+        // Keep the header wallet amount in sync with the same API response.
         applyLiveBalance(cash);
       }
       return data;
@@ -3352,6 +3360,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     if(!Number.isFinite(bal)) return;
     const changed=liveBalanceLastValue===null || Math.abs(liveBalanceLastValue-bal)>0.000001;
     S.balance=bal;
+    renderDashboardBalanceCards(bal,S.withdrawableBalance);
     if(changed){
       liveBalanceLastValue=bal;
       document.querySelectorAll('#balanceDisplay,[data-live-balance]').forEach(el=>{
@@ -3396,9 +3405,12 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       if(r.status===200){
         const d=await r.json();
         if(d.code===0){
-          const bal=Number(d.data?.totalBalance||0);
-          applyLiveBalance(bal);
-          return bal;
+          const bal=Number(d.data?.totalBalance ?? d.data?.userBalance);
+          if(Number.isFinite(bal)){
+            applyLiveBalance(bal);
+            renderDashboardBalanceCards(bal,S.withdrawableBalance);
+            return bal;
+          }
         }
       }
       return null;
@@ -5569,16 +5581,20 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
             <button type="button" data-auto-claim-start style="flex:1;padding:13px 12px;border:0;border-radius:13px;background:linear-gradient(135deg,#f8c477,#d58a35);color:#1b2430;font-size:13px;font-weight:900;box-shadow:0 7px 20px rgba(213,138,53,.25);">Start Auto Claim</button>
           </div>
         </div>`;
-      const finish=value=>{overlay.remove();resolve(value);};
+      let settled=false;
+      const onKey=event=>{
+        if(event.key==='Escape' && document.getElementById('bhauAutoClaimConfirm')) finish(false);
+      };
+      const finish=value=>{
+        if(settled) return;
+        settled=true;
+        document.removeEventListener('keydown',onKey);
+        overlay.remove();
+        resolve(value);
+      };
       overlay.querySelector('[data-auto-claim-start]').addEventListener('click',()=>finish(true));
       overlay.querySelector('[data-auto-claim-cancel]').addEventListener('click',()=>finish(false));
       overlay.addEventListener('click',event=>{if(event.target===overlay) finish(false);});
-      const onKey=event=>{
-        if(event.key==='Escape' && document.getElementById('bhauAutoClaimConfirm')){
-          document.removeEventListener('keydown',onKey);
-          finish(false);
-        }
-      };
       document.addEventListener('keydown',onKey);
       document.body.appendChild(overlay);
     });
@@ -5586,7 +5602,14 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
 
   async function autoClaim(automatic=false){
     if(S.isAutoClaiming) return;
-    if(!automatic && !(await showAutoClaimConfirm())) return;
+    if(!automatic){
+      const confirmed=await showAutoClaimConfirm();
+      if(!confirmed){
+        // Restore the dashboard when the user cancels before starting.
+        closePanel();
+        return;
+      }
+    }
 
     S.currentPanel='autoclaim';
     S.isAutoClaiming=true;
