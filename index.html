@@ -3586,6 +3586,10 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       <div class="title">🎁 Daily Bonus Claim <button class="btn-close-panel" onclick="window._closePanel()">✕ Close</button></div>
       <div id="dailyBonusStatus" style="font-size:12px;color:#94a3b8;margin:8px 0 12px;">Loading weekly rewards...</div>
       <div id="dailyBonusDays" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;"></div>
+      <div id="dailyBonusTasks" style="margin-top:16px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#fff0d8,#ffe6c2);color:#303030;box-shadow:0 4px 14px rgba(0,0,0,.10);">
+        <div style="font-size:19px;font-weight:900;margin-bottom:13px;"><span style="display:inline-block;width:5px;height:20px;background:#19b447;border-radius:4px;margin-right:9px;vertical-align:-4px;"></span>Today's Tasks</div>
+        <div id="dailyBonusTaskRows" style="display:grid;gap:12px;"><div style="font-size:12px;color:#666;">Loading today's tasks...</div></div>
+      </div>
       <button type="button" id="dailyBonusClaimBtn" class="btn-sm btn-success btn-block" disabled style="margin-top:13px;">⏳ CHECKING REWARD...</button>
       <div id="dailyBonusResult" style="margin-top:10px;font-size:12px;"></div>
     </div>`);
@@ -3594,6 +3598,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     const daysEl=document.getElementById('dailyBonusDays');
     const claimBtn=document.getElementById('dailyBonusClaimBtn');
     const resultEl=document.getElementById('dailyBonusResult');
+    const taskRows=document.getElementById('dailyBonusTaskRows');
     if(!status||!daysEl||!claimBtn) return;
 
     let detail=null;
@@ -3617,6 +3622,38 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
         currentReward=rewards.find(x=>Number(x.dayOfWeek)===currentDay && Number(x.isFullReward)!==1) || null;
         currentRecord=records.find(x=>Number(x.dayOfWeek)===currentDay) || null;
         const claimed=!!(currentRecord && Number(currentRecord.receiveStatus)===1);
+
+        // Today's task progress comes directly from activityDetail.
+        // taskType 1 = Recharge; taskType 2 = Bet.
+        const todaysTasks=Array.isArray(detail.dailyTasks?.[String(currentDay)])?detail.dailyTasks[String(currentDay)]:[];
+        const rechargeProgress=Number(detail.dailyRechargeAmount)||0;
+        const betProgress=Number(detail.dailyBettingAmount)||0;
+        const taskDefs=[
+          {type:1,label:'Recharge',icon:'▣',progress:rechargeProgress,action:'deposit'},
+          {type:2,label:'Bet',icon:'◉',progress:betProgress,action:'games'}
+        ];
+        if(taskRows){
+          const rows=taskDefs.map(def=>{
+            const task=todaysTasks.find(x=>Number(x.taskType)===def.type);
+            if(!task) return '';
+            const target=Number(task.targetAmount)||0;
+            const progress=Math.max(0,def.progress);
+            const complete=target>0 && progress>=target;
+            const progressText=`${money(progress)}/${money(target)}`;
+            return `<div style="display:flex;align-items:center;gap:11px;min-height:54px;">
+              <div style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#ff8b43;color:white;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;">${def.icon}</div>
+              <div style="flex:1;min-width:0;font-size:16px;font-weight:700;color:#4a4a4a;">${def.label}: <span style="color:#e21d2b;">${money(progress)}</span><span style="font-weight:500;">/${money(target)}</span>
+                <div style="height:5px;background:#f6d7b3;border-radius:99px;overflow:hidden;margin-top:5px;"><div style="height:100%;width:${target>0?Math.min(100,progress/target*100):0}%;background:#18b34b;border-radius:99px;"></div></div>
+              </div>
+              <button type="button" data-task-action="${def.action}" style="flex:0 0 auto;min-width:112px;padding:10px 12px;border:1px solid #18b447;border-radius:22px;background:transparent;color:#149b3c;font-size:12px;font-weight:900;cursor:pointer;">${complete?'Completed':'Complete Now'}</button>
+            </div>`;
+          }).filter(Boolean);
+          taskRows.innerHTML=rows.length?rows.join(''):'<div style="font-size:12px;color:#666;">No tasks configured for today.</div>';
+          taskRows.querySelectorAll('[data-task-action]').forEach(button=>button.addEventListener('click',()=>{
+            if(button.dataset.taskAction==='deposit') renderDeposit();
+            else if(button.dataset.taskAction==='games') renderGames();
+          }));
+        }
         const todayName=dayNames[currentDay-1]||('Day '+currentDay);
         status.textContent=`Today: ${todayName} • Signed days this week: ${Number(detail.signedDays)||0}`;
         daysEl.innerHTML=dayNames.map((name,index)=>{
