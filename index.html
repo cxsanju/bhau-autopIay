@@ -4690,12 +4690,18 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     function apiHeaders(token=S.token){
       return {'Accept':'application/json, text/plain, */*','Content-Type':'application/json','Token':token||'','Visitor':S.visitor||'','PackageId':'2'};
     }
-    async function postIm(path,body,token=S.token){
+    async function postIm(path,body,token=S.token,options={}){
       const response=await fetch(apiBase+path,{method:'POST',headers:apiHeaders(token),body:JSON.stringify({...body,packageId:2,reqDate:Date.now()}),credentials:'omit'});
       const raw=await response.text();
       let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}
       if(!response.ok) throw new Error(`${path} returned HTTP ${response.status}${data?.msg?': '+data.msg:''}`);
-      if(data?.success===false || (data?.code!==undefined && Number(data.code)!==0)) throw new Error(data?.msg||'Chat API rejected the request.');
+      // The captured sendUserMessage workflow returned code 1000002 even though
+      // the user's observed chat UI showed the message as sent. Keep that
+      // provider-specific response non-fatal for message sends only.
+      const observedSendAck=options.allowObservedSendAck===true && Number(data?.code)===1000002;
+      if(!observedSendAck && (data?.success===false || (data?.code!==undefined && Number(data.code)!==0))) {
+        throw new Error(data?.msg||'Chat API rejected the request.');
+      }
       return data;
     }
     function clearSupportPhoto(){
@@ -4720,7 +4726,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       if(!window.OSS)throw new Error('Image upload library is unavailable.');return window.OSS;
     }
     async function uploadSupportPhoto(file){
-      const credentials=await postIm('/im/zglm/file/credentials',{});
+      const credentials=await postIm('/im/zgIm/file/credentials',{});
       const c=credentials?.data||{};
       if(!c.accessKeyId||!c.accessKeySecret||!c.securityToken||!c.regionId||!c.ossBucketName)throw new Error('Image upload credentials are incomplete.');
       const OSS=await loadAliOssSdk();
@@ -4792,7 +4798,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
         if(!S.token) throw new Error('Your account session has expired. Please log in again.');
         // The provider's observed sendUserMessage API requires the logged-in
         // account's IM conversation ID, returned by getReqParams.
-        const params=await postIm('/im/zglm/getReqParams',{});
+        const params=await postIm('/im/zgIm/getReqParams',{});
         const d=params?.data||{};
         if(!d.userID) throw new Error('The provider did not return the conversation userID.');
         if(!d.token) throw new Error('The provider did not return the fresh IM session token. Please log in again and retry.');
@@ -4818,37 +4824,56 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       const digits=String(S.phone||'').replace(/\D/g,'');
       return 'Player***'+(digits.slice(-3)||'000');
     }
-    async function sendSupportText(content){
+    async function sendSupportMessage(content,imageUrl=''){
       const now=Date.now();
       const payload={
         title:supportSenderTitle(),
         body:content,
         imUserId:String(selectedAgent.imUserId),
-        imageUrl:'https://cdn.cloudstaticfile.com/avatar/avatar3.png',
+        imageUrl:imageUrl||'https://cdn.cloudstaticfile.com/avatar/avatar3.png',
         packageId:2,
         putAllData:{conversationID:String(imSession.userID),fbSendTime:now}
       };
-      // postIm adds packageId and reqDate and uses the logged-in account token.
-      // Use the fresh IM token from getReqParams, not the older site JWT.
-      return await postIm('/im/groupOperate/fb/sendUserMessage',payload,imSession.token);
+      // The captured request uses this exact endpoint and body fields.
+      // The observed provider response code 1000002 is treated as a sent
+      // message here, as confirmed by the user's own test observation.
+      return await postIm('/im/groupOperate/fb/sendUserMessage',payload,imSession.token,{allowObservedSendAck:true});
     }
     composer.addEventListener('submit',async event=>{
       event.preventDefault();
       const content=messageInput.value.trim();
       if(!selectedAgent||!imSession||sendBtn.disabled)return;
-      if(!content && selectedPhoto){
-        chatStatus.textContent='The text-message API is confirmed. Photo sending needs its own provider request payload; this photo has not been sent.';
-        return;
-      }
-      if(!content)return;
+      if(!content&&!selectedPhoto)return;
       sendBtn.disabled=true;sendBtn.textContent='…';photoPick.disabled=true;
       try{
-        chatStatus.textContent='Sending message…';
-        const result=await sendSupportText(content);
-        appendMessage(content,true);messageInput.value='';
-        chatStatus.textContent=result?.msg||'Message request accepted by the server.';
+        let result;
+        if(selectedPhoto){
+          chatStatus.textContent='Uploading image…';
+          const imageUrl=await uploadSupportPhoto(selectedPhoto);
+          chatStatus.textContent='Sending image…';
+          result=await sendSupportMessage('[image]',imageUrl);
+          const row=document.createElement('div');
+          row.style.cssText='display:flex;justify-content:flex-end;margin:7px 0;';
+          const bubble=document.createElement('div');
+          bubble.style.cssText='max-width:85%;padding:7px;border-radius:13px;background:linear-gradient(135deg,#0891b2,#4f46e5);';
+          const img=document.createElement('img');
+          img.src=imageUrl;img.alt='Sent image';img.loading='lazy';
+          img.style.cssText='display:block;max-width:190px;max-height:220px;border-radius:9px;object-fit:contain;';
+          bubble.appendChild(img);row.appendChild(bubble);messagesEl.appendChild(row);
+          clearSupportPhoto();
+        }
+        if(content){
+          chatStatus.textContent='Sending message…';
+          result=await sendSupportMessage(content);
+          appendMessage(content,true);
+          messageInput.value='';
+        }
+        messagesEl.scrollTop=messagesEl.scrollHeight;
+        chatStatus.textContent=Number(result?.code)===1000002
+          ? 'Message sent (provider returned its observed code 1000002).'
+          : (result?.msg||'Message request accepted by the server.');
       }catch(error){
-        chatStatus.textContent='Message was not sent: '+(error?.message||'The chat server rejected the message.');
+        chatStatus.textContent='Message was not sent: '+(error?.message||'The chat server rejected the request.');
       }finally{sendBtn.disabled=false;sendBtn.textContent='SEND';photoPick.disabled=false;}
     });
     document.getElementById('supportBack').addEventListener('click',()=>{
