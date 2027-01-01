@@ -128,13 +128,16 @@
     .jwt-toggle-btn:active{transform:scale(.97)}
     .jwt-login-panel{display:none;margin-top:10px;padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(30,22,55,.92),rgba(7,8,20,.96));border:1px solid rgba(198,161,91,.20)}
     .jwt-login-panel.active{display:block;animation:fadeUp .25s ease}
-    .jwt-login-title{font-size:13px;font-weight:800;color:#FFD09A;margin-bottom:7px}
+    .jwt-login-title{font-size:13px;font-weight:800;color:#FFD09A;margin-top:-5px;margin-bottom:7px;position:relative;top:-4px}
     .jwt-login-help{font-size:10px;line-height:1.45;color:#7c879e;margin-bottom:8px}
     .jwt-phone-group{margin:10px 0 8px}
     .jwt-phone-group label{display:block;color:#FFC184;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:6px}
     .jwt-phone-wrap{height:48px;display:flex;align-items:center;border-radius:15px;background:rgba(8,12,26,.75);border:1px solid rgba(255,255,255,.05);overflow:hidden}
     .jwt-phone-wrap span{padding:0 10px;color:#94a3b8;font-weight:800;font-size:13px}
     .jwt-phone-wrap input{flex:1;height:100%;background:transparent;border:0;outline:none;color:#f1f5f9;font-size:14px;padding-right:12px}
+    .jwt-phone-paste-btn{flex:0 0 auto;margin:0 6px;padding:0 11px;height:32px;border:1px solid rgba(255,204,0,.65);border-radius:10px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#241300;font-size:10px;font-weight:900;cursor:pointer}
+    .jwt-phone-paste-btn:active{transform:scale(.96)}
+
     .jwt-phone-wrap:focus-within{border-color:rgba(198,161,91,.35);box-shadow:0 0 0 3px rgba(198,161,91,.04)}
     #jwtTokenInput{width:100%;min-height:105px;resize:vertical;padding:12px;border-radius:16px;background:rgba(8,12,26,.75);border:1px solid rgba(255,255,255,.05);color:#e2e8f0;outline:none;font:12px/1.45 monospace}
     #jwtTokenInput:focus{border-color:rgba(198,161,91,.35);box-shadow:0 0 0 3px rgba(198,161,91,.04)}
@@ -155,6 +158,9 @@
     #loginSection.jwt-mode #phoneInput,
     #loginSection.jwt-mode .form-group:has(#phoneInput){display:none!important}
     #loginSection.jwt-mode #autopasteBtn{display:none!important}
+    /* JWT mode: hide password login controls; keep the JWT login panel and its API flow. */
+    #loginSection.jwt-mode .form-group:has(#passwordInput),
+    #loginSection.jwt-mode #loginBtn{display:none!important}
 
     .login-section { margin-top: 6px; }
     .welcome-text { text-align: center; margin-bottom: 28px; }
@@ -2097,6 +2103,140 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
 
 </style>
 
+<style id="bhau-purple-gold-login-theme">
+/* Reference-matched login design only. Authentication/API code is unchanged. */
+html,body{background:#23003f!important}
+body{min-height:100vh;padding:18px 12px 34px!important;align-items:flex-start!important;color:#fff!important;background:radial-gradient(ellipse at 50% 10%,#4a0870 0%,#260044 48%,#17002e 100%)!important}
+.page{max-width:500px!important;width:100%!important;filter:none!important}
+.glass:has(#loginSection){padding:12px 12px 22px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#loginSection{margin:0!important}
+#loginSection .welcome-text{margin:0 0 25px!important;text-align:center!important}
+#loginSection .brand-crown{font-size:58px;line-height:1;color:#ffd000;text-shadow:0 4px 14px rgba(255,190,0,.45);margin:0 auto 3px}
+#loginSection .brand-title{font-size:clamp(35px,8vw,53px);font-weight:1000;font-style:italic;letter-spacing:-2px;line-height:1.08;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap}
+#loginSection .brand-title span{color:#ffd000}
+#loginSection .brand-underline{height:9px;width:78%;max-width:360px;margin:18px auto 0;border-radius:99px;background:linear-gradient(90deg,transparent,#ffd000 15%,#ffd000 85%,transparent);box-shadow:0 0 18px rgba(255,204,0,.48)}
+#loginForm.auth-card{position:relative;margin:0;padding:142px 24px 24px;border:6px solid #ffd000!important;border-radius:42px!important;background:linear-gradient(145deg,#180900,#1d0b00 55%,#160800)!important;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 0 24px rgba(255,210,0,.32),0 18px 45px rgba(0,0,0,.35)!important}
+#jwtToggleBtn{position:absolute;top:25px;right:24px;width:auto!important;min-width:190px;height:58px!important;margin:0!important;padding:0 22px!important;border:4px solid #ffe34a!important;border-radius:40px!important;background:linear-gradient(180deg,#ffe900,#ffb900 60%,#f39a00)!important;color:#160b00!important;font-size:18px!important;font-weight:900!important;box-shadow:0 3px 0 rgba(130,72,0,.45),inset 0 2px 3px rgba(255,255,255,.65)!important;text-shadow:none!important}
+#loginModeHeading{text-align:center;margin:-5px 0 38px}
+#loginModeHeading h1{font-size:clamp(38px,9vw,58px);font-weight:900;line-height:1.1;color:#fff;margin:0 0 12px}
+#loginModeHeading p{font-size:17px;color:#fff;margin:0}
+#loginForm .form-group{margin-bottom:20px}
+#loginForm .label,#jwtPhoneGroup label,#loginForm label{font-size:19px!important;letter-spacing:0!important;color:#fff!important;font-weight:800!important;margin-bottom:10px!important}
+#loginForm .input-wrap,#loginForm .jwt-phone-wrap{height:82px!important;border:4px solid #245568!important;border-radius:35px!important;background:#061c25!important;box-shadow:inset 0 3px 12px rgba(0,0,0,.35)!important}
+#loginForm .input-wrap input,#loginForm .jwt-phone-wrap input{font-size:22px!important;color:#eaf6fa!important}
+#loginForm .input-icon{font-size:25px}
+#loginForm .password-toggle{font-size:27px;color:#a9c4ce}
+#loginForm .login-btn{height:82px!important;margin-top:8px;border:5px solid #fff06a!important;border-radius:48px!important;background:linear-gradient(180deg,#ffe500,#ffb400 65%,#f39a00)!important;color:#fff!important;font-size:29px!important;font-weight:900!important;text-shadow:0 3px 2px rgba(80,45,0,.65)!important;box-shadow:inset 0 3px 3px rgba(255,255,255,.65),0 5px 0 rgba(120,67,0,.35)!important}
+#loginForm .autopaste-btn{height:76px!important;margin-top:18px!important;border:5px solid #ffd000!important;border-radius:44px!important;background:transparent!important;color:#fff!important;font-size:24px!important;font-weight:900!important}
+#jwtLoginPanel{display:none;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#jwtLoginPanel.active{display:block!important;animation:none!important}
+#jwtLoginPanel .jwt-login-title{font-size:clamp(34px,7.5vw,48px)!important;line-height:1.15;text-align:center;color:#fff!important;font-weight:900!important;margin:0 0 18px!important}
+#jwtLoginPanel .jwt-login-help{font-size:17px!important;line-height:1.45;text-align:center;color:#fff!important;margin:0 0 48px!important}
+#jwtLoginPanel .jwt-phone-group{margin:0 0 27px!important}
+#jwtLoginPanel .jwt-phone-group label{display:block;font-size:19px!important;color:#fff!important;margin-bottom:10px!important}
+#jwtLoginPanel .jwt-phone-wrap{height:82px!important}
+#jwtLoginPanel .jwt-phone-wrap span{font-size:22px!important;padding:0 20px!important;border-right:3px solid #52707a;margin-right:16px}
+#jwtLoginPanel #jwtTokenInput{min-height:180px!important;height:180px!important;resize:vertical!important;padding:20px!important;border:4px solid #245568!important;border-radius:35px!important;background:#061c25!important;color:#eaf6fa!important;font:20px/1.4 monospace!important}
+#jwtLoginPanel .jwt-actions{gap:14px!important;margin-top:28px!important}
+#jwtLoginPanel .jwt-actions button{height:88px!important;border:4px solid #ffd000!important;border-radius:42px!important;font-size:clamp(15px,3.7vw,24px)!important;font-weight:900!important}
+#jwtLoginBtn{background:linear-gradient(180deg,#ffe500,#ffb400 70%,#f39a00)!important;color:#160b00!important;flex:1.25!important}
+#jwtClearBtn{background:transparent!important;color:#fff!important;flex:.9!important}
+#jwtLoginPanel #jwtAutoPasteBtn{height:88px!important;margin-top:28px!important;border:4px solid #ffd000!important;border-radius:35px!important;background:transparent!important;color:#fff!important;font-size:clamp(15px,3.8vw,24px)!important;font-weight:900!important}
+#jwtAutoPasteStatus,#jwtStatus{font-size:12px!important;color:#f7d5e8!important}
+#loginSection.jwt-mode #loginModeHeading{display:none!important}
+#loginSection.jwt-mode #loginForm.auth-card{padding-top:150px!important}
+#loginSection.jwt-mode .form-group:has(#phoneInput),#loginSection.jwt-mode .form-group:has(#passwordInput),#loginSection.jwt-mode #loginBtn,#loginSection.jwt-mode #autopasteBtn{display:none!important}
+#loginSection:not(.jwt-mode) #jwtLoginPanel{display:none!important}
+#loginSection:not(.jwt-mode) #loginModeHeading{display:block!important}
+#loginSection:not(.jwt-mode) #jwtToggleBtn{background:linear-gradient(180deg,#ffe900,#ffb900 60%,#f39a00)!important}
+#loginSection .login-footer{margin:24px 0 0!important;text-align:center;color:#ffd000!important;font-size:16px!important;font-weight:900;letter-spacing:5px}
+#loginSection .login-footer .highlight{color:#ffd000!important;-webkit-text-fill-color:#ffd000!important}
+@media(max-width:430px){
+ body{padding:12px 7px 25px!important}
+ #loginForm.auth-card{padding:128px 16px 20px!important;border-width:5px!important;border-radius:34px!important}
+ #jwtToggleBtn{top:19px;right:16px;min-width:155px;height:52px!important;font-size:15px!important;padding:0 15px!important}
+ #jwtLoginPanel .jwt-login-help{margin-bottom:35px!important}
+ #jwtLoginPanel #jwtTokenInput{height:155px!important;min-height:155px!important}
+ #jwtLoginPanel .jwt-actions button,#jwtLoginPanel #jwtAutoPasteBtn{height:70px!important}
+ #loginSection .brand-title{letter-spacing:-1.5px}
+}
+</style>
+
+<style id="bhau-login-compact-sizing-fix">
+/* Compact responsive sizing: keeps the gold/purple design but prevents oversized content. */
+body{padding:10px 10px 22px!important}
+.page{max-width:460px!important;width:100%!important}
+.glass:has(#loginSection){padding:8px 8px 16px!important}
+#loginSection .welcome-text{margin:0 0 16px!important}
+#loginSection .brand-crown{font-size:42px!important;margin-bottom:2px!important}
+#loginSection .brand-title{font-size:clamp(28px,7.2vw,40px)!important;letter-spacing:-1.2px!important;line-height:1.05!important}
+#loginSection .brand-underline{height:6px!important;width:72%!important;margin:11px auto 0!important}
+#loginForm.auth-card{padding:98px 18px 18px!important;border-width:4px!important;border-radius:30px!important}
+#jwtToggleBtn{top:16px!important;right:16px!important;min-width:145px!important;height:44px!important;padding:0 14px!important;border-width:3px!important;font-size:14px!important}
+#loginModeHeading{margin:-2px 0 22px!important}
+#loginModeHeading h1{font-size:clamp(30px,7.2vw,40px)!important;line-height:1.08!important;margin-bottom:8px!important}
+#loginModeHeading p{font-size:14px!important;line-height:1.35!important}
+#loginForm .form-group{margin-bottom:14px!important}
+#loginForm .label,#jwtPhoneGroup label,#loginForm label{font-size:15px!important;margin-bottom:7px!important}
+#loginForm .input-wrap,#loginForm .jwt-phone-wrap{height:58px!important;border-width:3px!important;border-radius:24px!important}
+#loginForm .input-wrap input,#loginForm .jwt-phone-wrap input{font-size:16px!important}
+#loginForm .input-icon{font-size:19px!important}
+#loginForm .password-toggle{font-size:21px!important}
+#loginForm .login-btn{height:60px!important;border-width:3px!important;font-size:21px!important;margin-top:5px!important}
+#loginForm .autopaste-btn{height:56px!important;margin-top:12px!important;border-width:3px!important;font-size:17px!important}
+#jwtLoginPanel .jwt-login-title{font-size:clamp(27px,6.5vw,36px)!important;line-height:1.12!important;margin:0 0 10px!important}
+#jwtLoginPanel .jwt-login-help{font-size:13px!important;line-height:1.4!important;margin:0 0 22px!important}
+#jwtLoginPanel .jwt-phone-group{margin:0 0 15px!important}
+#jwtLoginPanel .jwt-phone-group label{font-size:15px!important;margin-bottom:7px!important}
+#jwtLoginPanel .jwt-phone-wrap{height:56px!important}
+#jwtLoginPanel .jwt-phone-wrap span{font-size:16px!important;padding:0 13px!important;border-right:2px solid #52707a!important;margin-right:10px!important}
+#jwtLoginPanel .jwt-phone-wrap input{font-size:16px!important}
+#jwtLoginPanel #jwtTokenInput{height:118px!important;min-height:118px!important;padding:13px!important;border-width:3px!important;border-radius:24px!important;font-size:14px!important;line-height:1.4!important}
+#jwtLoginPanel .jwt-actions{gap:9px!important;margin-top:15px!important}
+#jwtLoginPanel .jwt-actions button{height:56px!important;border-width:3px!important;border-radius:28px!important;font-size:clamp(13px,3.4vw,17px)!important;line-height:1.15!important;padding:5px 8px!important}
+#jwtLoginPanel #jwtAutoPasteBtn{height:54px!important;margin-top:12px!important;border-width:3px!important;border-radius:26px!important;font-size:clamp(13px,3.4vw,17px)!important}
+#jwtAutoPasteStatus,#jwtStatus{font-size:11px!important;line-height:1.35!important;margin-top:8px!important}
+#loginSection .login-footer{margin:16px 0 0!important;font-size:12px!important;letter-spacing:3px!important}
+@media(max-width:430px){
+ body{padding:8px 8px 18px!important}
+ .page{max-width:410px!important}
+ #loginForm.auth-card{padding:92px 14px 15px!important;border-radius:27px!important}
+ #jwtToggleBtn{top:14px!important;right:13px!important;min-width:132px!important;height:41px!important;font-size:13px!important}
+ #jwtLoginPanel .jwt-login-help{margin-bottom:18px!important}
+ #jwtLoginPanel #jwtTokenInput{height:108px!important;min-height:108px!important}
+ #jwtLoginPanel .jwt-actions button,#jwtLoginPanel #jwtAutoPasteBtn{height:52px!important}
+}
+@media(max-width:360px){
+ #loginForm.auth-card{padding-left:11px!important;padding-right:11px!important}
+ #jwtToggleBtn{min-width:120px!important;font-size:12px!important}
+ #jwtLoginPanel .jwt-login-title{font-size:26px!important}
+ #jwtLoginPanel .jwt-actions button{font-size:12px!important}
+}
+
+/* JWT heading sizing/alignment refinement */
+#jwtLoginPanel .jwt-login-title{
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  font-size:clamp(21px,5.4vw,29px)!important;
+  line-height:1.18!important;
+  letter-spacing:-.35px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  margin:0 auto 14px!important;
+  padding:0 6px!important;
+}
+@media(max-width:480px){
+  #jwtLoginPanel .jwt-login-title{
+    font-size:clamp(20px,5.2vw,24px)!important;
+    line-height:1.2!important;
+    letter-spacing:-.25px!important;
+  }
+}
+
+</style>
+
 </head>
 <body>
 <div class="page">
@@ -2143,13 +2283,14 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       </div>
     </div>
 
-    <div id="loginSection" class="login-section">
+    <div id="loginSection" class="login-section jwt-mode">
       <div class="welcome-text">
-        <div class="mini">✦ WELCOME BACK ✦</div>
-        <div class="sub-title">BHAU <span class="highlight">LOTTERY</span></div>
-        <p>Login to continue your premium journey</p>
+        <div class="brand-crown" aria-hidden="true">♛</div>
+        <div class="brand-title"><span>BHAU</span> LOTTERY</div>
+        <div class="brand-underline"></div>
       </div>
-      <form id="loginForm">
+      <form id="loginForm" class="auth-card">
+        <div class="login-mode-heading" id="loginModeHeading"><h1>Sign in</h1><p>Please enter your login details here.</p></div>
         <div class="form-group">
           <label class="label">📱 PHONE NUMBER</label>
           <div class="input-wrap">
@@ -2169,19 +2310,17 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
         </div>
         <button class="login-btn" type="submit" id="loginBtn">🔑 &nbsp; LOGIN &amp; LOAD &nbsp; →</button>
         <button type="button" class="autopaste-btn" id="autopasteBtn">📋 AUTOPASTE</button>
-        <button type="button" class="jwt-toggle-btn" id="jwtToggleBtn">🔐 JWT TOKEN LOGIN</button>
+        <button type="button" class="jwt-toggle-btn" id="jwtToggleBtn">🔑 Password Login</button>
 
-        <div class="jwt-login-panel" id="jwtLoginPanel">
-          <div class="jwt-login-title">🔐 Login with JWT Token</div>
-          <div class="jwt-login-help">
-            Paste your valid Bhau Lottery JWT token below. JWT login uses SERVER 1 automatically.
-          </div>
+        <div class="jwt-login-panel active" id="jwtLoginPanel">
+          <div class="jwt-login-title">Login with JWT Token</div>
           <div class="jwt-phone-group">
             <label for="jwtPhoneInput">📱 PHONE NUMBER</label>
             <div class="jwt-phone-wrap">
               <span>+91</span>
               <input id="jwtPhoneInput" type="tel" inputmode="numeric" maxlength="10"
                      placeholder="Enter 10-digit mobile" autocomplete="off">
+              <button type="button" id="jwtPhonePasteBtn" class="jwt-phone-paste-btn" aria-label="Paste phone number">PASTE</button>
             </div>
           </div>
           <textarea id="jwtTokenInput" placeholder="Paste JWT token here..."></textarea>
@@ -2189,27 +2328,12 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
             <button type="button" id="jwtLoginBtn">🔑 LOGIN WITH JWT</button>
             <button type="button" id="jwtClearBtn">✕ CLEAR</button>
           </div>
-          <button type="button" id="jwtAutoPasteBtn">📋 AUTOPASTE SAVED JWT</button>
+          <button type="button" id="jwtAutoPasteBtn">📋 AUTOPASTE SAVED NUMBER</button>
           <div id="jwtAutoPasteStatus" class="jwt-autopaste-status"></div>
           <div id="jwtStatus"></div>
         </div>
         
-      <button type="button" class="admin-access-btn" id="adminAccessBtn">
-        🛡️ &nbsp; ADMIN PANEL
-      </button>
       </form>
-
-      <div class="telegram-section">
-        <div class="tg-title">📱 Need Referral &amp; Number?</div>
-        <div class="tg-text">Join our Telegram channel to get referral and number information.</div>
-        <a href="https://t.me/+A_SwOT_2MsM4Mjll" target="_blank" class="tg-btn">📲 JOIN TELEGRAM</a>
-      </div>
-
-      <div class="telegram-section">
-        <div class="tg-title">💸 Need Withdrawal Information?</div>
-        <div class="tg-text">Join our Telegram channel for withdrawal-related information.</div>
-        <a href="https://t.me/+DYzbLgXGGAU2MjNl" target="_blank" class="tg-btn">📲 JOIN TELEGRAM</a>
-      </div>
 
       <div class="login-footer">DEV BY <span class="highlight">SANJU</span></div>
     </div>
@@ -3043,48 +3167,56 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     return String(raw||'').trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,'');
   }
 
-  async function loadSavedJwtForPhone(phone){
+  // Cache/in-flight lookup lets manual-number login start the JWT lookup while
+  // the user is typing; pressing LOGIN then reuses the pending/result request.
+  const jwtLookupCache = new Map();
+  async function loadSavedJwtForPhone(phone, quiet=false){
     const p=String(phone||'').replace(/\D/g,'');
     if(!/^[6-9]\d{9}$/.test(p)) throw new Error('Enter a valid 10-digit mobile number.');
 
-    if(jwtNumberAutoPasteBtn) jwtNumberAutoPasteBtn.disabled=true;
-    if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='⏳ Finding saved JWT for '+p+'...';
+    const cached=jwtLookupCache.get(p);
+    if(cached && Date.now()-cached.time<20000){
+      const result=await cached.promise;
+      if(!quiet){
+        jwtTokenInput.value=result.token;
+        if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='✅ JWT auto-pasted for '+p;
+      }
+      return result;
+    }
 
-    try{
+    if(!quiet && jwtNumberAutoPasteBtn) jwtNumberAutoPasteBtn.disabled=true;
+    if(!quiet && jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='⏳ Finding saved JWT for '+p+'...';
+
+    const request=(async()=>{
       const r=await fetch(JWT_LOADER_URL+'?phone='+encodeURIComponent(p),{
         method:'GET',
-        headers:{
-          'apikey':JWT_LOADER_KEY,
-          'Authorization':'Bearer '+JWT_LOADER_KEY,
-          'Accept':'application/json'
-        },
+        headers:{'apikey':JWT_LOADER_KEY,'Authorization':'Bearer '+JWT_LOADER_KEY,'Accept':'application/json'},
         cache:'no-store'
       });
       const d=await r.json().catch(()=>({}));
       const record=d.data||null;
       const raw=record?.jwt_token||d.jwt||d.token||'';
       const savedPhone=String(record?.phone||'').replace(/\D/g,'');
-
-      if(!r.ok || !d.success || !record || !raw)
-        throw new Error(d.error||'No saved JWT found for '+p+'.');
-      if(savedPhone!==p)
-        throw new Error('Number mismatch. JWT was not loaded.');
-
+      if(!r.ok || !d.success || !record || !raw) throw new Error(d.error||'No saved JWT found for '+p+'.');
+      if(savedPhone!==p) throw new Error('Number mismatch. JWT was not loaded.');
       const token=normaliseJwt(raw);
-      if(token.split('.').length!==3 || token.length<40)
-        throw new Error('Saved JWT is invalid.');
-
-      jwtTokenInput.value=token;
-      jwtTokenInput.dispatchEvent(new Event('input',{bubbles:true}));
-      jwtTokenInput.dispatchEvent(new Event('change',{bubbles:true}));
-      if(phoneInput) phoneInput.value=savedPhone;
-      if(jwtPhoneInput) jwtPhoneInput.value=savedPhone;
-      if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='✅ JWT auto-pasted for '+savedPhone;
-      showToast('✅ Saved JWT loaded for '+savedPhone,'success');
+      if(token.split('.').length!==3 || token.length<40) throw new Error('Saved JWT is invalid.');
       return {phone:savedPhone,token};
-    }finally{
-      if(jwtNumberAutoPasteBtn) jwtNumberAutoPasteBtn.disabled=false;
-    }
+    })();
+    jwtLookupCache.set(p,{time:Date.now(),promise:request});
+    try{
+      const result=await request;
+      if(!quiet){
+        jwtTokenInput.value=result.token;
+        jwtTokenInput.dispatchEvent(new Event('input',{bubbles:true}));
+        jwtTokenInput.dispatchEvent(new Event('change',{bubbles:true}));
+        if(phoneInput) phoneInput.value=result.phone;
+        if(jwtPhoneInput) jwtPhoneInput.value=result.phone;
+        if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='✅ JWT auto-pasted for '+result.phone;
+      }
+      return result;
+    }catch(err){ jwtLookupCache.delete(p); throw err; }
+    finally{ if(!quiet && jwtNumberAutoPasteBtn) jwtNumberAutoPasteBtn.disabled=false; }
   }
 
   function displayOriginalPhone(value){
@@ -3112,14 +3244,22 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     const oldToken=S.token, oldVisitor=S.visitor, oldPhone=S.phone;
     const visitor='jwt-'+Math.random().toString(36).slice(2)+Date.now();
     try{
-      // Validate the supplied token against the existing Bhau authenticated balance API.
+      // Run the required balance validation and optional user-info lookup in parallel.
+      // This removes one full network round-trip from the critical login path.
       const payload={channel:'h5',channelId:'Samsung',lang:'en_US',visitor,reqDate:Date.now(),ua:'Mozilla/5.0 (Linux; Android 13; Mobile)',packageId:2,packageInfo:'com.resulta.checka',versionCode:'999',isDemo:1,count:1,betAmount:10};
-      const r=await fetch('https://api.bh2255.xyz/app/user/getBalanceV2?gameType=BigTurnTable',{
+      const infoPayload={channel:'h5',channelId:'bhau',lang:'en_US',visitor,packageId:2,packageInfo:'com.resulta.checka',reqDate:Date.now(),ua:navigator.userAgent||'Mozilla/5.0',versionCode:'999'};
+      const balancePromise=fetch('https://api.bh2255.xyz/app/user/getBalanceV2?gameType=BigTurnTable',{
         method:'POST',
         headers:{'Accept':'application/json, text/plain, */*','Token':token,'Visitor':visitor,'Content-Type':'application/json','Origin':'https://playbhau.com','Referer':'https://playbhau.com/','PackageId':'2'},
         body:JSON.stringify(payload)
-      });
-      let d={}; try{d=await r.json();}catch(_){ }
+      }).then(async r=>({r,d:await r.json().catch(()=>({}))}));
+      const infoPromise=fetch('https://playbhau.com/api/app/user/info',{
+        method:'POST',
+        headers:{'Accept':'application/json, text/plain, */*','Content-Type':'application/json','Token':token,'Visitor':visitor,'Origin':'https://playbhau.com','Referer':'https://playbhau.com/'},
+        body:JSON.stringify(infoPayload),
+        credentials:'include'
+      }).then(r=>r.json().catch(()=>({}))).catch(()=>({}));
+      const [{r,d},info]=await Promise.all([balancePromise,infoPromise]);
       if(r.status!==200 || d.code!==0){
         S.token=oldToken; S.visitor=oldVisitor; S.phone=oldPhone;
         setJwtStatus(d.msg||d.message||`Token validation failed (${r.status}).`,'error');
@@ -3131,22 +3271,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       const claimPhone=String(claims.userPhone||claims.phone||claims.mobile||'').replace(/\D/g,'');
       const phone=/^[6-9]\d{9}$/.test(enteredPhone) ? enteredPhone : (/^[6-9]\d{9}$/.test(claimPhone) ? claimPhone : '');
       const balance=Number(d.data?.totalBalance||0);
-
-      // Read the authenticated phone from Bhau's user-info API.
-      // The API response shown in DevTools contains data.userPhone, e.g. 839****934.
-      let apiUserPhone='';
-      try{
-        const infoPayload={channel:'h5',channelId:'bhau',lang:'en_US',visitor,packageId:2,packageInfo:'com.resulta.checka',reqDate:Date.now(),ua:navigator.userAgent||'Mozilla/5.0',versionCode:'999'};
-        const infoRes=await fetch('https://playbhau.com/api/app/user/info',{
-          method:'POST',
-          headers:{'Accept':'application/json, text/plain, */*','Content-Type':'application/json','Token':token,'Visitor':visitor,'Origin':'https://playbhau.com','Referer':'https://playbhau.com/'},
-          body:JSON.stringify(infoPayload),
-          credentials:'include'
-        });
-        let info={};
-        try{ info=await infoRes.json(); }catch(_){ }
-        apiUserPhone=String(info?.data?.userPhone || info?.userPhone || '').trim();
-      }catch(_){ }
+      const apiUserPhone=String(info?.data?.userPhone || info?.userPhone || '').trim();
 
       S.token=token; S.visitor=visitor; S.phone=phone;
       S.phoneDisplay=apiUserPhone || displayOriginalPhone(phone) || 'Unknown';
@@ -3180,6 +3305,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
   function openJwtMode(){
     loginSection.classList.add('jwt-mode');
     jwtLoginPanel.classList.add('active');
+    if(jwtToggleBtn) jwtToggleBtn.textContent='🔑 Password Login';
     if(jwtPhoneInput && phoneInput) jwtPhoneInput.value=String(phoneInput.value||'').replace(/\D/g,'');
     setJwtStatus('');
     setTimeout(()=>jwtPhoneInput?.focus(),50);
@@ -3187,6 +3313,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
   function closeJwtMode(){
     loginSection.classList.remove('jwt-mode');
     jwtLoginPanel.classList.remove('active');
+    if(jwtToggleBtn) jwtToggleBtn.textContent='🔗 JWT Login';
     setJwtStatus('');
   }
 
@@ -3194,10 +3321,19 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     if(jwtLoginPanel.classList.contains('active')) closeJwtMode(); else openJwtMode();
   });
 
+  let jwtLookupDebounce=null;
   jwtPhoneInput?.addEventListener('input',()=>{
     const p=String(jwtPhoneInput.value||'').replace(/\D/g,'').slice(0,10);
     jwtPhoneInput.value=p;
     if(phoneInput) phoneInput.value=p;
+    if(jwtLookupDebounce) clearTimeout(jwtLookupDebounce);
+    if(/^[6-9]\d{9}$/.test(p)){
+      jwtLookupDebounce=setTimeout(()=>{
+        // Warm the exact-number JWT lookup in the background. Errors are shown
+        // only if the user actually presses LOGIN WITH JWT.
+        loadSavedJwtForPhone(p,true).catch(()=>{});
+      },180);
+    }
   });
   jwtClearBtn?.addEventListener('click',()=>{ jwtTokenInput.value=''; if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent=''; setJwtStatus(''); jwtTokenInput.focus(); });
   jwtLoginBtn?.addEventListener('click',async()=>{
@@ -3228,24 +3364,39 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
       showToast(e.message||'Saved JWT not found.','warning');
     }
   });
+  // JWT page autopaste workflow: claim saved number → find that exact
+  // number's saved JWT → paste token → immediately validate/login.
   jwtAutoPasteBtn?.addEventListener('click',async()=>{
-    const phone=String(jwtPhoneInput?.value || phoneInput?.value || '').replace(/\D/g,'');
-    if(phoneInput) phoneInput.value=phone;
-    if(/^[6-9]\d{9}$/.test(phone)){
-      try{
-        const loaded=await loadSavedJwtForPhone(phone);
-        if(loaded?.token) setJwtStatus('✅ Supabase JWT loaded. Click LOGIN WITH JWT.','success');
-        return;
-      }catch(e){
-        setJwtStatus(e.message||'Saved JWT not found.','error');
-        return;
-      }
-    }
+    jwtAutoPasteBtn.disabled=true;
+    if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='⏳ Getting a saved number...';
     try{
-      const saved=localStorage.getItem('bhau_jwt_token')||'';
-      if(!saved){ setJwtStatus('Enter a saved 10-digit number or paste a JWT token.','error'); return; }
-      jwtTokenInput.value=saved; setJwtStatus('Saved token loaded. Click LOGIN WITH JWT.','success');
-    }catch(_){ setJwtStatus('Unable to read saved token.','error'); }
+      const r=await autoLoginAPI('claim');
+      const savedNumber=String(r?.number||'').replace(/\D/g,'').slice(-10);
+      if(!/^[6-9]\d{9}$/.test(savedNumber))
+        throw new Error('No valid saved/unused number available.');
+
+      if(jwtPhoneInput) jwtPhoneInput.value=savedNumber;
+      if(phoneInput) phoneInput.value=savedNumber;
+      jwtPhoneInput?.dispatchEvent(new Event('input',{bubbles:true}));
+      jwtPhoneInput?.dispatchEvent(new Event('change',{bubbles:true}));
+      // Refresh the number list in the background; do not block JWT lookup/login.
+      void updateNumberDisplay();
+
+      if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='⏳ Number pasted. Finding matching JWT...';
+      const loaded=await loadSavedJwtForPhone(savedNumber);
+      if(!loaded?.token) throw new Error('No saved JWT found for '+savedNumber+'.');
+
+      if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='⏳ JWT found. Logging in...';
+      const loggedIn=await loginWithJwt(loaded.token);
+      if(!loggedIn) throw new Error('JWT was found, but login validation failed.');
+
+      if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='✅ Login successful for '+savedNumber;
+    }catch(e){
+      if(jwtAutoPasteStatus) jwtAutoPasteStatus.textContent='⚠️ '+(e.message||'Auto login failed.');
+      showToast(e.message||'Unable to complete automatic JWT login.','warning');
+    }finally{
+      jwtAutoPasteBtn.disabled=false;
+    }
   });
 
   // ─── LOGIN ────────────────────────────────────────────────────────────────
@@ -6155,7 +6306,13 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     if(jwtPhoneInput) jwtPhoneInput.value='';
     try{ localStorage.removeItem('bhau_jwt_token'); }catch(_){ }
     setJwtStatus('');
-    S.token=null; S.isLoggedIn=false; S.phone=null; S.phoneDisplay=''; S.balance=0; S.authMode='normal';
+    S.token=null; S.isLoggedIn=false; S.phone=null; S.phoneDisplay=''; S.balance=0; S.authMode='jwt';
+    // Always return to the default JWT login screen after logout.
+    loginSection.classList.add('jwt-mode');
+    jwtLoginPanel.classList.add('active');
+    if(jwtToggleBtn) jwtToggleBtn.textContent='🔑 Password Login';
+    if(passwordInput) passwordInput.value='';
+    if(phoneInput) phoneInput.value='';
     S.selectedAmount=200; S.selectedPayment=null; S.isAutoClaiming=false;
     S.depositAmounts=[]; S.paymentMethods=[]; S.withdrawCards=[]; S.cardList=[]; S.selectedCard=null; S.referralHistoryCache=null;
     S.blockedByKritesh = false;
@@ -6357,7 +6514,7 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
     });
   }
 
-  adminAccessBtn.addEventListener('click',openAdminModal);
+  if(adminAccessBtn) adminAccessBtn.addEventListener('click',openAdminModal);
   adminCancel.addEventListener('click',closeAdminModal);
 
   adminModal.addEventListener('click',(e)=>{
@@ -6606,5 +6763,38 @@ input::placeholder,textarea::placeholder{color:#9293bd!important}
 })();
 </script>
 
-</body>
+
+<script>
+(function(){
+  const btn = document.getElementById('jwtPhonePasteBtn');
+  const field = document.getElementById('jwtPhoneInput');
+  if (!btn || !field) return;
+  btn.addEventListener('click', async function(){
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        throw new Error('Clipboard access is unavailable');
+      }
+      const raw = await navigator.clipboard.readText();
+      let digits = String(raw || '').replace(/\\D/g, '');
+      if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(-10);
+      else if (digits.length > 10) digits = digits.slice(-10);
+      if (!digits) {
+        field.focus();
+        if (typeof window.showToast === 'function') window.showToast('Clipboard has no phone number');
+        else alert('Clipboard has no phone number.');
+        return;
+      }
+      field.value = digits;
+      field.dispatchEvent(new Event('input', {bubbles:true}));
+      field.dispatchEvent(new Event('change', {bubbles:true}));
+      field.focus();
+    } catch (err) {
+      field.focus();
+      if (typeof window.showToast === 'function') window.showToast('Allow clipboard permission, then try again');
+      else alert('Could not read clipboard. Allow clipboard permission and try again.');
+    }
+  });
+})();
+</script>
+\n</body>
 </html>
